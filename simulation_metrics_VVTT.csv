@@ -1,0 +1,36 @@
+﻿SECTION,METRIC,PARAM,VALUE,UNIT,NOTE
+LoRa_PHY,SF7,ToA_25B,61.7,ms,Sens=-124.53 dBm; MaxPL(12dB M)=127.03 dB
+LoRa_PHY,SF8,ToA_25B,113.15,ms,Sens=-127.03 dBm; MaxPL(12dB M)=129.53 dB
+LoRa_PHY,SF9,ToA_25B,205.82,ms,Sens=-129.53 dBm; MaxPL(12dB M)=132.03 dB
+LoRa_PHY,SF10,ToA_25B,411.65,ms,Sens=-132.03 dBm; MaxPL(12dB M)=134.53 dB
+LoRa_PHY,SF11,ToA_25B,823.3,ms,Sens=-134.53 dBm; MaxPL(12dB M)=137.03 dB
+LoRa_PHY,SF12,ToA_25B,1482.75,ms,Sens=-137.03 dBm; MaxPL(12dB M)=139.53 dB
+Link_Budget_MaxRange,ground_gw_5m,SF7,1.78,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,ground_gw_5m,SF9,2.52,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,ground_gw_5m,SF10,3.01,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,ground_gw_5m,SF12,4.26,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,uav_relay_100m,SF7,3.87,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,uav_relay_100m,SF9,6.03,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,uav_relay_100m,SF10,7.52,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Link_Budget_MaxRange,uav_relay_100m,SF12,11.72,km,"Margin>=12.0dB, Ptx=14.0dBm"
+Collision_Baseline,N=10,PDR,93.44,%,Theory=93.37%
+Collision_Proposed,N=10,PDR,99.62,%,CritPDR=100.0%
+Collision_Baseline,N=50,PDR,70.91,%,Theory=70.96%
+Collision_Proposed,N=50,PDR,98.28,%,CritPDR=99.93%
+Collision_Baseline,N=100,PDR,49.89,%,Theory=50.35%
+Collision_Proposed,N=100,PDR,96.4,%,CritPDR=99.78%
+Collision_Baseline,N=200,PDR,24.9,%,Theory=25.36%
+Collision_Proposed,N=200,PDR,92.93,%,CritPDR=99.24%
+Collision_Baseline,N=500,PDR,3.16,%,Theory=3.24%
+Collision_Proposed,N=500,PDR,82.64,%,CritPDR=95.65%
+Battery_Life,Không tối ưu (GPS + OLED luôn bật),Life_days,0.73,days,I_avg=85.5 mA (2000mAh*0.75)
+Battery_Life,"Ngủ sâu Tiêu chuẩn (5 phút/tin, GPS/15 phút)",Life_days,39.48,days,I_avg=1.583 mA (2000mAh*0.75)
+Battery_Life,"Khẩn cấp Cấp 1 SOS (1 phút/tin, GPS/5 phút)",Life_days,13.38,days,I_avg=4.672 mA (2000mAh*0.75)
+5G_vs_4G,Load=20%,UL_4G_vs_5GBE_vs_5GSlice,19.9 / 81.33 / 73.2,Mbps,4G=Đạt; 5G-BE=Đạt
+5G_vs_4G,Load=40%,UL_4G_vs_5GBE_vs_5GSlice,9.28 / 38.2 / 34.38,Mbps,4G=Đạt; 5G-BE=Đạt
+5G_vs_4G,Load=60%,UL_4G_vs_5GBE_vs_5GSlice,4.82 / 19.97 / 17.98,Mbps,4G=Nghẽn (<8 Mbps); 5G-BE=Đạt
+5G_vs_4G,Load=75%,UL_4G_vs_5GBE_vs_5GSlice,3.2 / 13.33 / 15.0,Mbps,4G=Nghẽn (<8 Mbps); 5G-BE=Đạt
+5G_vs_4G,Load=85%,UL_4G_vs_5GBE_vs_5GSlice,2.51 / 10.5 / 15.0,Mbps,4G=Nghẽn (<8 Mbps); 5G-BE=Đạt
+5G_vs_4G,Load=92%,UL_4G_vs_5GBE_vs_5GSlice,2.15 / 9.0 / 15.0,Mbps,4G=Nghẽn (<8 Mbps); 5G-BE=Đạt
+Rescue_Dispatch,FIFO_MC1000,Avg_Crit_Arrival,43.5,min,Max=71.6 min; Dist=23.23 km
+Rescue_Dispatch,Priority_5G_LoRa,Avg_Crit_Arrival,17.5,min,Max=28.8 min; Dist=14.97 km

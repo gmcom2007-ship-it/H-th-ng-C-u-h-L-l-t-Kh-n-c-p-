@@ -1,0 +1,822 @@
+{
+  "meta": {
+    "project": "VVTT - WIC-2026 Flood Rescue 5G-LoRa Hybrid",
+    "data_type": "DỮ LIỆU MÔ PHỎNG / TỔNG HỢP KỸ THUẬT (Synthetic Model Outputs)",
+    "random_seed": 42,
+    "freq_mhz": 922.0,
+    "bw_khz": 125.0,
+    "payload_bytes": 25,
+    "p_tx_dbm": 14.0,
+    "fade_margin_db": 12.0,
+    "usable_battery_mah": 1500.0
+  },
+  "lora_phy": [
+    {
+      "sf": 7,
+      "t_sym_ms": 1.02,
+      "toa_25B_ms": 61.7,
+      "snr_min_db": -7.5,
+      "sensitivity_dbm": -124.53,
+      "max_path_loss_with_12dB_margin": 127.03
+    },
+    {
+      "sf": 8,
+      "t_sym_ms": 2.05,
+      "toa_25B_ms": 113.15,
+      "snr_min_db": -10.0,
+      "sensitivity_dbm": -127.03,
+      "max_path_loss_with_12dB_margin": 129.53
+    },
+    {
+      "sf": 9,
+      "t_sym_ms": 4.1,
+      "toa_25B_ms": 205.82,
+      "snr_min_db": -12.5,
+      "sensitivity_dbm": -129.53,
+      "max_path_loss_with_12dB_margin": 132.03
+    },
+    {
+      "sf": 10,
+      "t_sym_ms": 8.19,
+      "toa_25B_ms": 411.65,
+      "snr_min_db": -15.0,
+      "sensitivity_dbm": -132.03,
+      "max_path_loss_with_12dB_margin": 134.53
+    },
+    {
+      "sf": 11,
+      "t_sym_ms": 16.38,
+      "toa_25B_ms": 823.3,
+      "snr_min_db": -17.5,
+      "sensitivity_dbm": -134.53,
+      "max_path_loss_with_12dB_margin": 137.03
+    },
+    {
+      "sf": 12,
+      "t_sym_ms": 32.77,
+      "toa_25B_ms": 1482.75,
+      "snr_min_db": -20.0,
+      "sensitivity_dbm": -137.03,
+      "max_path_loss_with_12dB_margin": 139.53
+    }
+  ],
+  "link_budget": {
+    "curves": {
+      "ground_gw_5m": [
+        {
+          "dist_km": 0.2,
+          "path_loss_db": 95.67,
+          "rssi_dbm": -81.17,
+          "margin_sf7_db": 43.36,
+          "margin_sf9_db": 48.36,
+          "margin_sf12_db": 55.86,
+          "fresnel_r1_m": 4.03
+        },
+        {
+          "dist_km": 0.5,
+          "path_loss_db": 108.8,
+          "rssi_dbm": -94.3,
+          "margin_sf7_db": 30.23,
+          "margin_sf9_db": 35.23,
+          "margin_sf12_db": 42.73,
+          "fresnel_r1_m": 6.38
+        },
+        {
+          "dist_km": 1.0,
+          "path_loss_db": 118.73,
+          "rssi_dbm": -104.23,
+          "margin_sf7_db": 20.3,
+          "margin_sf9_db": 25.3,
+          "margin_sf12_db": 32.8,
+          "fresnel_r1_m": 9.02
+        },
+        {
+          "dist_km": 2.0,
+          "path_loss_db": 128.67,
+          "rssi_dbm": -114.17,
+          "margin_sf7_db": 10.36,
+          "margin_sf9_db": 15.36,
+          "margin_sf12_db": 22.86,
+          "fresnel_r1_m": 12.75
+        },
+        {
+          "dist_km": 3.0,
+          "path_loss_db": 134.48,
+          "rssi_dbm": -119.98,
+          "margin_sf7_db": 4.55,
+          "margin_sf9_db": 9.55,
+          "margin_sf12_db": 17.05,
+          "fresnel_r1_m": 15.62
+        },
+        {
+          "dist_km": 4.0,
+          "path_loss_db": 138.6,
+          "rssi_dbm": -124.1,
+          "margin_sf7_db": 0.43,
+          "margin_sf9_db": 5.43,
+          "margin_sf12_db": 12.93,
+          "fresnel_r1_m": 18.04
+        },
+        {
+          "dist_km": 5.0,
+          "path_loss_db": 141.8,
+          "rssi_dbm": -127.3,
+          "margin_sf7_db": -2.77,
+          "margin_sf9_db": 2.23,
+          "margin_sf12_db": 9.73,
+          "fresnel_r1_m": 20.17
+        },
+        {
+          "dist_km": 6.0,
+          "path_loss_db": 144.41,
+          "rssi_dbm": -129.91,
+          "margin_sf7_db": -5.38,
+          "margin_sf9_db": -0.38,
+          "margin_sf12_db": 7.12,
+          "fresnel_r1_m": 22.09
+        },
+        {
+          "dist_km": 8.0,
+          "path_loss_db": 148.54,
+          "rssi_dbm": -134.04,
+          "margin_sf7_db": -9.51,
+          "margin_sf9_db": -4.51,
+          "margin_sf12_db": 2.99,
+          "fresnel_r1_m": 25.51
+        },
+        {
+          "dist_km": 10.0,
+          "path_loss_db": 151.73,
+          "rssi_dbm": -137.23,
+          "margin_sf7_db": -12.7,
+          "margin_sf9_db": -7.7,
+          "margin_sf12_db": -0.2,
+          "fresnel_r1_m": 28.52
+        },
+        {
+          "dist_km": 12.0,
+          "path_loss_db": 154.35,
+          "rssi_dbm": -139.85,
+          "margin_sf7_db": -15.32,
+          "margin_sf9_db": -10.32,
+          "margin_sf12_db": -2.82,
+          "fresnel_r1_m": 31.24
+        }
+      ],
+      "uav_relay_100m": [
+        {
+          "dist_km": 0.2,
+          "path_loss_db": 93.56,
+          "rssi_dbm": -79.06,
+          "margin_sf7_db": 45.47,
+          "margin_sf9_db": 50.47,
+          "margin_sf12_db": 57.97,
+          "fresnel_r1_m": 4.03
+        },
+        {
+          "dist_km": 0.5,
+          "path_loss_db": 103.91,
+          "rssi_dbm": -89.41,
+          "margin_sf7_db": 35.12,
+          "margin_sf9_db": 40.12,
+          "margin_sf12_db": 47.62,
+          "fresnel_r1_m": 6.38
+        },
+        {
+          "dist_km": 1.0,
+          "path_loss_db": 111.73,
+          "rssi_dbm": -97.23,
+          "margin_sf7_db": 27.3,
+          "margin_sf9_db": 32.3,
+          "margin_sf12_db": 39.8,
+          "fresnel_r1_m": 9.02
+        },
+        {
+          "dist_km": 2.0,
+          "path_loss_db": 119.56,
+          "rssi_dbm": -105.06,
+          "margin_sf7_db": 19.47,
+          "margin_sf9_db": 24.47,
+          "margin_sf12_db": 31.97,
+          "fresnel_r1_m": 12.75
+        },
+        {
+          "dist_km": 3.0,
+          "path_loss_db": 124.14,
+          "rssi_dbm": -109.64,
+          "margin_sf7_db": 14.89,
+          "margin_sf9_db": 19.89,
+          "margin_sf12_db": 27.39,
+          "fresnel_r1_m": 15.62
+        },
+        {
+          "dist_km": 4.0,
+          "path_loss_db": 127.39,
+          "rssi_dbm": -112.89,
+          "margin_sf7_db": 11.64,
+          "margin_sf9_db": 16.64,
+          "margin_sf12_db": 24.14,
+          "fresnel_r1_m": 18.04
+        },
+        {
+          "dist_km": 5.0,
+          "path_loss_db": 129.91,
+          "rssi_dbm": -115.41,
+          "margin_sf7_db": 9.12,
+          "margin_sf9_db": 14.12,
+          "margin_sf12_db": 21.62,
+          "fresnel_r1_m": 20.17
+        },
+        {
+          "dist_km": 6.0,
+          "path_loss_db": 131.97,
+          "rssi_dbm": -117.47,
+          "margin_sf7_db": 7.06,
+          "margin_sf9_db": 12.06,
+          "margin_sf12_db": 19.56,
+          "fresnel_r1_m": 22.09
+        },
+        {
+          "dist_km": 8.0,
+          "path_loss_db": 135.21,
+          "rssi_dbm": -120.71,
+          "margin_sf7_db": 3.82,
+          "margin_sf9_db": 8.82,
+          "margin_sf12_db": 16.32,
+          "fresnel_r1_m": 25.51
+        },
+        {
+          "dist_km": 10.0,
+          "path_loss_db": 137.73,
+          "rssi_dbm": -123.23,
+          "margin_sf7_db": 1.3,
+          "margin_sf9_db": 6.3,
+          "margin_sf12_db": 13.8,
+          "fresnel_r1_m": 28.52
+        },
+        {
+          "dist_km": 12.0,
+          "path_loss_db": 139.79,
+          "rssi_dbm": -125.29,
+          "margin_sf7_db": -0.76,
+          "margin_sf9_db": 4.24,
+          "margin_sf12_db": 11.74,
+          "fresnel_r1_m": 31.24
+        }
+      ]
+    },
+    "max_reliable_range_km": {
+      "ground_gw_5m": {
+        "SF7": 1.78,
+        "SF9": 2.52,
+        "SF10": 3.01,
+        "SF12": 4.26
+      },
+      "uav_relay_100m": {
+        "SF7": 3.87,
+        "SF9": 6.03,
+        "SF10": 7.52,
+        "SF12": 11.72
+      }
+    },
+    "fade_margin_db": 12.0
+  },
+  "collision_study": [
+    {
+      "num_nodes": 10,
+      "baseline_pdr_pct": 93.44,
+      "baseline_theory_pct": 93.37,
+      "baseline_crit_pdr_pct": 93.29,
+      "proposed_pdr_pct": 99.62,
+      "proposed_crit_pdr_pct": 100.0,
+      "channel_load_G_single_ch": 0.0343
+    },
+    {
+      "num_nodes": 50,
+      "baseline_pdr_pct": 70.91,
+      "baseline_theory_pct": 70.96,
+      "baseline_crit_pdr_pct": 71.65,
+      "proposed_pdr_pct": 98.28,
+      "proposed_crit_pdr_pct": 99.93,
+      "channel_load_G_single_ch": 0.1715
+    },
+    {
+      "num_nodes": 100,
+      "baseline_pdr_pct": 49.89,
+      "baseline_theory_pct": 50.35,
+      "baseline_crit_pdr_pct": 50.09,
+      "proposed_pdr_pct": 96.4,
+      "proposed_crit_pdr_pct": 99.78,
+      "channel_load_G_single_ch": 0.343
+    },
+    {
+      "num_nodes": 200,
+      "baseline_pdr_pct": 24.9,
+      "baseline_theory_pct": 25.36,
+      "baseline_crit_pdr_pct": 24.92,
+      "proposed_pdr_pct": 92.93,
+      "proposed_crit_pdr_pct": 99.24,
+      "channel_load_G_single_ch": 0.6861
+    },
+    {
+      "num_nodes": 500,
+      "baseline_pdr_pct": 3.16,
+      "baseline_theory_pct": 3.24,
+      "baseline_crit_pdr_pct": 3.21,
+      "proposed_pdr_pct": 82.64,
+      "proposed_crit_pdr_pct": 95.65,
+      "channel_load_G_single_ch": 1.7152
+    }
+  ],
+  "battery_profiles": [
+    {
+      "mode": "Không tối ưu (GPS + OLED luôn bật)",
+      "avg_current_mA": 85.5,
+      "battery_life_hours": 17.5,
+      "battery_life_days": 0.73,
+      "assumption": "MCU thức ~38 mA + GPS 35 mA + OLED 12 mA + Tx tb 0.5 mA"
+    },
+    {
+      "mode": "Ngủ sâu Tiêu chuẩn (5 phút/tin, GPS/15 phút)",
+      "avg_current_mA": 1.583,
+      "battery_life_hours": 947.5,
+      "battery_life_days": 39.48,
+      "assumption": "LoRa SF9, Sleep 250 µA, GPS fix 25s/15p, LED 20ms/5s"
+    },
+    {
+      "mode": "Khẩn cấp Cấp 1 SOS (1 phút/tin, GPS/5 phút)",
+      "avg_current_mA": 4.672,
+      "battery_life_hours": 321.1,
+      "battery_life_days": 13.38,
+      "assumption": "LoRa SF9, Sleep 250 µA, GPS fix 25s/5p, LED/còi 60ms/4s"
+    }
+  ],
+  "net_5g_vs_4g": {
+    "load_curves": [
+      {
+        "cell_load_pct": 20,
+        "ul_4g_mbps": 19.9,
+        "ul_5g_be_mbps": 81.33,
+        "ul_5g_slice_mbps": 73.2,
+        "req_adaptive_1080p_mbps": 8.0,
+        "req_raw_4k_mbps": 25.0,
+        "lat_4g_ms": 123.5,
+        "lat_5g_be_ms": 80.5,
+        "lat_5g_slice_ms": 76.2,
+        "status_4g": "Đạt",
+        "status_5g_be": "Đạt",
+        "status_5g_slice": "Đạt (QoS)"
+      },
+      {
+        "cell_load_pct": 40,
+        "ul_4g_mbps": 9.28,
+        "ul_5g_be_mbps": 38.2,
+        "ul_5g_slice_mbps": 34.38,
+        "req_adaptive_1080p_mbps": 8.0,
+        "req_raw_4k_mbps": 25.0,
+        "lat_4g_ms": 318.1,
+        "lat_5g_be_ms": 82.7,
+        "lat_5g_slice_ms": 78.0,
+        "status_4g": "Đạt",
+        "status_5g_be": "Đạt",
+        "status_5g_slice": "Đạt (QoS)"
+      },
+      {
+        "cell_load_pct": 60,
+        "ul_4g_mbps": 4.82,
+        "ul_5g_be_mbps": 19.97,
+        "ul_5g_slice_mbps": 17.98,
+        "req_adaptive_1080p_mbps": 8.0,
+        "req_raw_4k_mbps": 25.0,
+        "lat_4g_ms": null,
+        "lat_5g_be_ms": 88.4,
+        "lat_5g_slice_ms": 83.0,
+        "status_4g": "Nghẽn (<8 Mbps)",
+        "status_5g_be": "Đạt",
+        "status_5g_slice": "Đạt (QoS)"
+      },
+      {
+        "cell_load_pct": 75,
+        "ul_4g_mbps": 3.2,
+        "ul_5g_be_mbps": 13.33,
+        "ul_5g_slice_mbps": 15.0,
+        "req_adaptive_1080p_mbps": 8.0,
+        "req_raw_4k_mbps": 25.0,
+        "lat_4g_ms": null,
+        "lat_5g_be_ms": 100.0,
+        "lat_5g_slice_ms": 86.4,
+        "status_4g": "Nghẽn (<8 Mbps)",
+        "status_5g_be": "Đạt",
+        "status_5g_slice": "Đạt (QoS)"
+      },
+      {
+        "cell_load_pct": 85,
+        "ul_4g_mbps": 2.51,
+        "ul_5g_be_mbps": 10.5,
+        "ul_5g_slice_mbps": 15.0,
+        "req_adaptive_1080p_mbps": 8.0,
+        "req_raw_4k_mbps": 25.0,
+        "lat_4g_ms": null,
+        "lat_5g_be_ms": 123.7,
+        "lat_5g_slice_ms": 86.4,
+        "status_4g": "Nghẽn (<8 Mbps)",
+        "status_5g_be": "Đạt",
+        "status_5g_slice": "Đạt (QoS)"
+      },
+      {
+        "cell_load_pct": 92,
+        "ul_4g_mbps": 2.15,
+        "ul_5g_be_mbps": 9.0,
+        "ul_5g_slice_mbps": 15.0,
+        "req_adaptive_1080p_mbps": 8.0,
+        "req_raw_4k_mbps": 25.0,
+        "lat_4g_ms": null,
+        "lat_5g_be_ms": 191.0,
+        "lat_5g_slice_ms": 86.4,
+        "status_4g": "Nghẽn (<8 Mbps)",
+        "status_5g_be": "Đạt",
+        "status_5g_slice": "Đạt (QoS)"
+      }
+    ],
+    "drop_drift_analysis": [
+      {
+        "wind_ms": 2.0,
+        "fall_time_6m_s": 1.11,
+        "err_local_loop_30ms_m": 0.61,
+        "err_5g_slice_100ms_m": 0.89,
+        "err_4g_congested_600ms_m": 2.89
+      },
+      {
+        "wind_ms": 4.0,
+        "fall_time_6m_s": 1.11,
+        "err_local_loop_30ms_m": 1.09,
+        "err_5g_slice_100ms_m": 1.37,
+        "err_4g_congested_600ms_m": 3.37
+      },
+      {
+        "wind_ms": 6.0,
+        "fall_time_6m_s": 1.11,
+        "err_local_loop_30ms_m": 1.58,
+        "err_5g_slice_100ms_m": 1.86,
+        "err_4g_congested_600ms_m": 3.86
+      },
+      {
+        "wind_ms": 8.0,
+        "fall_time_6m_s": 1.11,
+        "err_local_loop_30ms_m": 2.07,
+        "err_5g_slice_100ms_m": 2.35,
+        "err_4g_congested_600ms_m": 4.35
+      }
+    ]
+  },
+  "rescue_scenario": {
+    "grid_size_m": 4000,
+    "gateway_pos": {
+      "x": 2000.0,
+      "y": 2000.0,
+      "alt_m": 100
+    },
+    "base_pos": {
+      "x": 250.0,
+      "y": 350.0
+    },
+    "victims": [
+      {
+        "id": "RP-01",
+        "x": 1150,
+        "y": 1400,
+        "priority": 1,
+        "label": "SOS Y tế (Người già)",
+        "people": 3,
+        "wait_min": 18,
+        "zone": "Mái tôn khu A",
+        "dist_to_gw_km": 1.04,
+        "rssi_dbm": -97.7,
+        "snr_db": 19.3,
+        "sf": 7,
+        "toa_ms": 61.7,
+        "link_margin_db": 26.8,
+        "score": 129.4
+      },
+      {
+        "id": "RP-02",
+        "x": 2850,
+        "y": 1100,
+        "priority": 2,
+        "label": "Cần nước & thực phẩm",
+        "people": 4,
+        "wait_min": 12,
+        "zone": "Tầng 2 khu B",
+        "dist_to_gw_km": 1.24,
+        "rssi_dbm": -99.6,
+        "snr_db": 17.4,
+        "sf": 7,
+        "toa_ms": 61.7,
+        "link_margin_db": 24.9,
+        "score": 59.6
+      },
+      {
+        "id": "RP-03",
+        "x": 3450,
+        "y": 2900,
+        "priority": 1,
+        "label": "SOS Y tế (Trẻ em, nước dâng)",
+        "people": 2,
+        "wait_min": 25,
+        "zone": "Mái ngói khu C",
+        "dist_to_gw_km": 1.71,
+        "rssi_dbm": -103.3,
+        "snr_db": 13.8,
+        "sf": 8,
+        "toa_ms": 113.2,
+        "link_margin_db": 23.8,
+        "score": 130.0
+      },
+      {
+        "id": "RP-04",
+        "x": 900,
+        "y": 2950,
+        "priority": 2,
+        "label": "Đang đói / cần thuốc",
+        "people": 2,
+        "wait_min": 10,
+        "zone": "Sân thượng khu D",
+        "dist_to_gw_km": 1.45,
+        "rssi_dbm": -101.5,
+        "snr_db": 15.6,
+        "sf": 8,
+        "toa_ms": 113.2,
+        "link_margin_db": 25.6,
+        "score": 48.0
+      },
+      {
+        "id": "RP-05",
+        "x": 2350,
+        "y": 2650,
+        "priority": 1,
+        "label": "SOS Y tế (Chấn thương)",
+        "people": 1,
+        "wait_min": 30,
+        "zone": "Gò đất khu E",
+        "dist_to_gw_km": 0.74,
+        "rssi_dbm": -93.8,
+        "snr_db": 23.2,
+        "sf": 7,
+        "toa_ms": 61.7,
+        "link_margin_db": 30.7,
+        "score": 129.0
+      },
+      {
+        "id": "RP-06",
+        "x": 1600,
+        "y": 3350,
+        "priority": 2,
+        "label": "Cần nước uống",
+        "people": 5,
+        "wait_min": 15,
+        "zone": "Mái nhà khu F",
+        "dist_to_gw_km": 1.41,
+        "rssi_dbm": -101.1,
+        "snr_db": 15.9,
+        "sf": 8,
+        "toa_ms": 113.2,
+        "link_margin_db": 25.9,
+        "score": 67.0
+      },
+      {
+        "id": "RP-07",
+        "x": 3100,
+        "y": 1950,
+        "priority": 1,
+        "label": "SOS Y tế (Nước lút mái)",
+        "people": 4,
+        "wait_min": 22,
+        "zone": "Cụm nhà khu G",
+        "dist_to_gw_km": 1.1,
+        "rssi_dbm": -98.3,
+        "snr_db": 18.7,
+        "sf": 7,
+        "toa_ms": 61.7,
+        "link_margin_db": 26.2,
+        "score": 137.6
+      },
+      {
+        "id": "RP-08",
+        "x": 650,
+        "y": 1900,
+        "priority": 2,
+        "label": "Đang đói / tạm an toàn",
+        "people": 3,
+        "wait_min": 8,
+        "zone": "Tầng 2 khu H",
+        "dist_to_gw_km": 1.35,
+        "rssi_dbm": -100.7,
+        "snr_db": 16.4,
+        "sf": 8,
+        "toa_ms": 113.2,
+        "link_margin_db": 26.4,
+        "score": 51.4
+      },
+      {
+        "id": "RP-09",
+        "x": 2150,
+        "y": 950,
+        "priority": 2,
+        "label": "Cần nước & lương thực",
+        "people": 2,
+        "wait_min": 14,
+        "zone": "Đường cao khu I",
+        "dist_to_gw_km": 1.06,
+        "rssi_dbm": -97.9,
+        "snr_db": 19.1,
+        "sf": 7,
+        "toa_ms": 61.7,
+        "link_margin_db": 26.6,
+        "score": 51.2
+      },
+      {
+        "id": "RP-10",
+        "x": 3600,
+        "y": 1450,
+        "priority": 1,
+        "label": "SOS Y tế (Phụ nữ mang thai)",
+        "people": 2,
+        "wait_min": 28,
+        "zone": "Nhà ngập sâu khu J",
+        "dist_to_gw_km": 1.69,
+        "rssi_dbm": -103.2,
+        "snr_db": 13.9,
+        "sf": 8,
+        "toa_ms": 113.2,
+        "link_margin_db": 23.9,
+        "score": 132.4
+      },
+      {
+        "id": "RP-11",
+        "x": 1400,
+        "y": 2250,
+        "priority": 2,
+        "label": "Cần pin / nước",
+        "people": 3,
+        "wait_min": 11,
+        "zone": "Sân thượng khu K",
+        "dist_to_gw_km": 0.65,
+        "rssi_dbm": -92.4,
+        "snr_db": 24.7,
+        "sf": 7,
+        "toa_ms": 61.7,
+        "link_margin_db": 32.2,
+        "score": 53.8
+      },
+      {
+        "id": "RP-12",
+        "x": 2700,
+        "y": 3500,
+        "priority": 2,
+        "label": "Cần thực phẩm",
+        "people": 6,
+        "wait_min": 9,
+        "zone": "Nhà cộng đồng khu L",
+        "dist_to_gw_km": 1.66,
+        "rssi_dbm": -102.9,
+        "snr_db": 14.1,
+        "sf": 8,
+        "toa_ms": 113.2,
+        "link_margin_db": 24.1,
+        "score": 67.2
+      }
+    ],
+    "dispatch_fifo_mc1000": {
+      "strategy": "Trung bình 1.000 kịch bản FIFO ngẫu nhiên (không phân loại SOS)",
+      "avg_critical_arrival_min": 43.5,
+      "max_critical_arrival_min": 71.6,
+      "total_mission_min": 85.4,
+      "total_distance_km": 23.23
+    },
+    "dispatch_priority": {
+      "strategy": "Ưu tiên 5G-LoRa Dashboard",
+      "avg_critical_arrival_min": 17.5,
+      "max_critical_arrival_min": 28.8,
+      "total_mission_min": 67.1,
+      "total_distance_km": 14.97,
+      "boats": [
+        {
+          "name": "Xuồng A",
+          "x": 900,
+          "y": 2950,
+          "time_min": 64.3,
+          "dist_km": 7.12,
+          "route": [
+            "RP-01",
+            "RP-05",
+            "RP-03",
+            "RP-12",
+            "RP-06",
+            "RP-04"
+          ]
+        },
+        {
+          "name": "Xuồng B",
+          "x": 650,
+          "y": 1900,
+          "time_min": 67.1,
+          "dist_km": 7.85,
+          "route": [
+            "RP-07",
+            "RP-10",
+            "RP-02",
+            "RP-09",
+            "RP-11",
+            "RP-08"
+          ]
+        }
+      ],
+      "log": [
+        {
+          "id": "RP-01",
+          "boat": "Xuồng A",
+          "priority": 1,
+          "arrival_min": 5.5,
+          "dist_leg_km": 1.38
+        },
+        {
+          "id": "RP-07",
+          "boat": "Xuồng B",
+          "priority": 1,
+          "arrival_min": 13.0,
+          "dist_leg_km": 3.27
+        },
+        {
+          "id": "RP-05",
+          "boat": "Xuồng A",
+          "priority": 1,
+          "arrival_min": 18.4,
+          "dist_leg_km": 1.73
+        },
+        {
+          "id": "RP-10",
+          "boat": "Xuồng B",
+          "priority": 1,
+          "arrival_min": 21.8,
+          "dist_leg_km": 0.71
+        },
+        {
+          "id": "RP-03",
+          "boat": "Xuồng A",
+          "priority": 1,
+          "arrival_min": 28.8,
+          "dist_leg_km": 1.13
+        },
+        {
+          "id": "RP-02",
+          "boat": "Xuồng B",
+          "priority": 2,
+          "arrival_min": 31.1,
+          "dist_leg_km": 0.83
+        },
+        {
+          "id": "RP-12",
+          "boat": "Xuồng A",
+          "priority": 2,
+          "arrival_min": 38.7,
+          "dist_leg_km": 0.96
+        },
+        {
+          "id": "RP-09",
+          "boat": "Xuồng B",
+          "priority": 2,
+          "arrival_min": 39.9,
+          "dist_leg_km": 0.72
+        },
+        {
+          "id": "RP-06",
+          "boat": "Xuồng A",
+          "priority": 2,
+          "arrival_min": 49.1,
+          "dist_leg_km": 1.11
+        },
+        {
+          "id": "RP-11",
+          "boat": "Xuồng B",
+          "priority": 2,
+          "arrival_min": 51.9,
+          "dist_leg_km": 1.5
+        },
+        {
+          "id": "RP-04",
+          "boat": "Xuồng A",
+          "priority": 2,
+          "arrival_min": 58.3,
+          "dist_leg_km": 0.81
+        },
+        {
+          "id": "RP-08",
+          "boat": "Xuồng B",
+          "priority": 2,
+          "arrival_min": 61.1,
+          "dist_leg_km": 0.83
+        }
+      ]
+    }
+  }
+}

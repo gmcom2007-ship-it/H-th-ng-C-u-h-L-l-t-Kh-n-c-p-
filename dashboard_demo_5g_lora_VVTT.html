@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard Mô phỏng Cứu hộ Lũ lụt 5G – LoRa | Đội VVTT – WIC 2026</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --navy-light: #1a3b5c;
+    --teal: #0e7490;
+    --teal-soft: #e0f2fe;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --green: #047857;
+    --green-soft: #d1fae5;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, #163e63 100%);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(15,41,66,0.18);
+  }
+  .topbar h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+  .topbar .sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
+  .badge-honest {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 6px;
+    max-width: 520px;
+  }
+  .nav-tabs {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 11px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--navy); background: #f8fafc; }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+  .container { max-width: 1380px; margin: 16px auto; padding: 0 18px 28px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--teal);
+  }
+  .kpi-card.red { border-left-color: var(--red); }
+  .kpi-card.green { border-left-color: var(--green); }
+  .kpi-card.amber { border-left-color: var(--amber); }
+  .kpi-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi-val { font-size: 1.38rem; font-weight: 800; color: var(--navy); margin-top: 3px; }
+  .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.42fr 1fr; gap: 14px; }
+  .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 980px) { .grid-2, .grid-equal { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(15,41,66,0.05);
+  }
+  .card-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 0.80rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn.primary:hover { background: #0c5d73; }
+  .btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn.danger:hover { background: #991b1b; }
+  .btn.amber { background: #d97706; color: #fff; border-color: #d97706; }
+  .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.active-mode { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .map-wrap {
+    width: 100%;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  svg.map-svg { width: 100%; height: auto; display: block; }
+  .map-legend {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    font-size: 0.76rem; color: var(--text);
+    margin-top: 8px; padding: 7px 10px;
+    background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--navy); }
+
+  .inspector-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    margin: 8px 0 10px;
+  }
+  .metric-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+    padding: 6px 9px;
+  }
+  .metric-box .ml { font-size: 0.71rem; color: var(--muted); }
+  .metric-box .mv { font-size: 0.90rem; font-weight: 700; color: var(--navy); }
+
+  .hex-box {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.73rem;
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 8px 10px;
+    border-radius: 6px;
+    word-break: break-all;
+    margin: 8px 0;
+  }
+  .log-box {
+    max-height: 165px;
+    overflow-y: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.74rem;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 9px;
+  }
+  .log-entry { padding: 3px 0; border-bottom: 1px dashed #e2e8f0; }
+  .log-entry:last-child { border-bottom: none; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.70rem; font-weight: 700; }
+  .tag.p1 { background: var(--red-soft); color: var(--red); }
+  .tag.p2 { background: var(--amber-soft); color: var(--amber); }
+  .tag.ack { background: var(--green-soft); color: var(--green); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.80rem; margin-top: 6px; }
+  th { background: var(--navy); color: #fff; text-align: center; padding: 6px 7px; font-weight: 600; }
+  td { border: 1px solid #e2e8f0; padding: 5px 7px; text-align: center; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.left, th.left { text-align: left; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover td { background: #e0f2fe !important; }
+  tr.selected td { background: #bae6fd !important; font-weight: 700; }
+
+  .slider-row { margin-bottom: 10px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.81rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+  .slider-row input[type=range] { width: 100%; accent-color: var(--teal); }
+  .note-box {
+    background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706;
+    border-radius: 6px; padding: 9px 12px; font-size: 0.80rem; color: #78350f; margin-top: 10px;
+  }
+  .audit-list li { margin: 6px 0 6px 18px; font-size: 0.84rem; }
+  .pulse { animation: pulseAnim 1.5s infinite; transform-origin: center; }
+  @keyframes pulseAnim {
+    0% { opacity: 0.75; }
+    50% { opacity: 0.15; }
+    100% { opacity: 0.75; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>DASHBOARD MÔ PHỎNG HỆ THỐNG CỨU HỘ LŨ LỤT LAI GHÉP 5G – LoRa (ĐỘI VVTT)</h1>
+    <div class="sub">UTH – Khoa KTĐT Viễn thông & Khoa CNKT Ô tô | Đội trưởng: Mai Nguyễn Bảo Thắng; Thành viên: Nguyễn Thuận, Trần Long Vỹ, Lê Thị Kiều Vy | WIC-2026</div>
+  </div>
+  <div class="badge-honest">
+    MINH BẠCH DỮ LIỆU: Toàn bộ thông số là DỮ LIỆU MÔ PHỎNG TỔNG HỢP (SEED = 42, khớp 100% với demo_simulation_5g_lora_VVTT.py) — KHÔNG PHẢI số đo thực địa từ nhà mạng hay hiện trường bão lũ.
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-gis', this)">1. Bản đồ Điều phối GIS &amp; RescuePod</button>
+  <button class="tab-btn" onclick="switchTab('tab-radio', this)">2. Máy tính LoRa PHY &amp; Quỹ đường truyền</button>
+  <button class="tab-btn" onclick="switchTab('tab-net', this)">3. Va chạm Gói (ALOHA/ADR) &amp; 5G vs 4G</button>
+  <button class="tab-btn" onclick="switchTab('tab-bat', this)">4. Ngân sách Pin &amp; Kiểm toán Trung thực</button>
+</nav>
+
+<main class="container">
+
+  <!-- ===================== TAB 1: GIS & RESCUEPOD ===================== -->
+  <section id="tab-gis" class="tab-panel active">
+    <div class="kpi-row">
+      <div class="kpi-card red">
+        <div class="kpi-label">TB Tiếp cận SOS Cấp 1</div>
+        <div class="kpi-val" id="kpi-avg-crit">-- phút</div>
+        <div class="kpi-sub" id="kpi-avg-diff">So với FIFO MC-1000: 43.5 phút</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Trễ nhất SOS Cấp 1</div>
+        <div class="kpi-val" id="kpi-max-crit">-- phút</div>
+        <div class="kpi-sub" id="kpi-max-diff">So với FIFO MC-1000: 71.6 phút</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hoàn tất 12 cụm mẫu</div>
+        <div class="kpi-val" id="kpi-total-time">-- phút</div>
+        <div class="kpi-sub" id="kpi-total-dist">Tổng quãng đường 2 xuồng: -- km</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Đồng hồ diễn tập mô phỏng</div>
+        <div class="kpi-val" id="kpi-clock">00.0 phút</div>
+        <div class="kpi-sub" id="kpi-rescued">Đã đón: 0 / 12 cụm (0 người)</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Bản đồ Lưới ngập 4×4 km (12 cụm nạn nhân giả lập &amp; 2 xuồng cứu hộ)</span>
+          <span style="font-size:0.75rem;color:var(--muted);" id="mode-badge">Chế độ: Ưu tiên 5G–LoRa Dashboard</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn active-mode" id="btn-mode-prio" onclick="setStrategy('priority')">Ưu tiên 5G–LoRa Dashboard</button>
+          <button class="btn" id="btn-mode-fifo" onclick="setStrategy('fifo')">Thử 1 mẫu FIFO ngẫu nhiên</button>
+          <button class="btn primary" id="btn-play" onclick="togglePlay()">▶ Chạy mô phỏng xuồng</button>
+          <button class="btn" onclick="resetAnim()">↺ Đặt lại đồng hồ</button>
+          <button class="btn" onclick="resetPods()">Khôi phục 12 cụm gốc</button>
+        </div>
+
+        <div class="map-wrap">
+          <svg id="gis-svg" class="map-svg" viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="map-legend">
+          <span class="leg-item"><span class="dot" style="background:#b91c1c;"></span>SOS Y tế Cấp 1 (Nhấp vào để xem)</span>
+          <span class="leg-item"><span class="dot" style="background:#d97706;"></span>Cần nước/lương thực Cấp 2</span>
+          <span class="leg-item"><span class="dot" style="background:#047857;"></span>Đã đón lên xuồng</span>
+          <span class="leg-item"><span style="color:#047857;font-weight:900;">▲</span> Relay UAV GW (100 m)</span>
+          <span class="leg-item"><span style="color:#0f2942;font-weight:900;">■</span> Trạm xuồng (0.25, 0.35 km)</span>
+          <span class="leg-item"><span style="color:#0e7490;font-weight:800;">━━</span> Xuồng A</span>
+          <span class="leg-item"><span style="color:#b45309;font-weight:800;">━━</span> Xuồng B</span>
+        </div>
+
+        <div style="margin-top:10px; max-height:205px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Pod</th><th class="left">Tình trạng</th><th>Cấp</th><th>Người</th>
+                <th>RSSI (dBm)</th><th>SF</th><th>Margin (dB)</th><th>Điểm</th><th>Xuồng / Đến (ph)</th>
+              </tr>
+            </thead>
+            <tbody id="pod-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Trình mô phỏng Nút cầm tay RescuePod (<span id="sel-id">RP-01</span>)</span>
+          <span id="sel-badge" class="tag p1">SOS Cấp 1</span>
+        </div>
+
+        <div style="font-size:0.81rem;color:var(--muted);margin-bottom:6px;">
+          Vị trí giả lập: <strong id="sel-zone" style="color:var(--navy);">--</strong> &nbsp;|&nbsp;
+          Tọa độ mẫu: <strong id="sel-coord">--</strong>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="metric-box"><div class="ml">Cự ly tới Relay UAV (100 m)</div><div class="mv" id="sel-dist">-- km</div></div>
+          <div class="metric-box"><div class="ml">RSSI / SNR (n=2.6, L_extra=14dB)</div><div class="mv" id="sel-rf">--</div></div>
+          <div class="metric-box"><div class="ml">Chế độ ADR &amp; Time-on-Air (25 B)</div><div class="mv" id="sel-sf">--</div></div>
+          <div class="metric-box"><div class="ml">Link Margin / Điểm ưu tiên</div><div class="mv" id="sel-margin">--</div></div>
+        </div>
+
+        <div style="font-size:0.79rem;font-weight:700;color:var(--navy);margin-top:6px;">
+          Mô phỏng 4 nút bấm vật lý trên RescuePod (không OLED dễ vỡ):
+        </div>
+        <div class="btn-group" style="margin-top:5px;">
+          <button class="btn danger" onclick="simPodButton('sos1')">🆘 Nút Đỏ: SOS Y tế (Cấp 1)</button>
+          <button class="btn amber" onclick="simPodButton('sos2')">💧 Nút Xanh: Nước/Lương thực</button>
+          <button class="btn" onclick="simPodButton('add_p')">👥 Nút Vàng: +1 người</button>
+          <button class="btn" onclick="simPodButton('sub_p')">-1 người</button>
+          <button class="btn green" onclick="simPodButton('ack')">✓ Gửi ACK 2 chiều</button>
+        </div>
+
+        <div style="font-size:0.76rem;font-weight:700;color:var(--navy);margin-top:4px;">
+          Khung gói tin LoRa nhị phân 25 byte (mô phỏng cấu trúc thực):
+        </div>
+        <div class="hex-box" id="sel-hex">--</div>
+
+        <div style="font-size:0.78rem;font-weight:700;color:var(--navy);margin:6px 0 4px;">
+          Nhật ký luồng LoRa (AS923) → Relay UAV → 5G Backhaul (MQTT/TLS):
+        </div>
+        <div class="log-box" id="event-log"></div>
+
+        <div class="note-box">
+          <strong>Lưu ý trung thực:</strong> Tọa độ 12 cụm nạn nhân nằm trên lưới 4×4 km tổng hợp phục vụ đánh giá thuật toán điều phối.
+          Khi bấm nút trên RescuePod mô phỏng, thuật toán ưu tiên sẽ tính lại ngay lộ trình 2 xuồng (so với mức chuẩn FIFO MC-1000 = 43.5 phút TB cho ca Cấp 1).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: LORA PHY & LINK BUDGET ===================== -->
+  <section id="tab-radio" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Biểu đồ Quỹ đường truyền LoRa 922 MHz (ITU-R P.525 + Log-distance)</span>
+          <button class="btn" onclick="resetRadioSliders()">↺ Tham số chuẩn hồ sơ (SEED=42)</button>
+        </div>
+        <svg id="svg-linkbudget" viewBox="0 0 680 330" style="width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"></svg>
+        <div style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>SF (BW 125k, CR 4/5)</th><th>Tsym (ms)</th><th>ToA (ms)</th>
+                <th>Độ nhạy (dBm)</th><th>PL tối đa (dB)</th>
+                <th>Tầm phủ GW đất 5 m</th><th>Tầm phủ Relay UAV 100 m</th>
+              </tr>
+            </thead>
+            <tbody id="phy-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Điều chỉnh tham số mô phỏng vật lý (Tính toán trực tiếp)</span></div>
+        <div class="slider-row">
+          <label><span>Công suất phát bảo thủ P_tx (cần đúng giới hạn miễn phép)</span><span id="val-ptx">14.0 dBm</span></label>
+          <input type="range" id="sl-ptx" min="10" max="20" step="1" value="14" oninput="updateRadioCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Suy hao phụ trội L_extra (mưa bão, vỏ IP67, lệch phân cực)</span><span id="val-lextra">14.0 dB</span></label>
+          <input type="range" id="sl-lextra" min="4" max="24" step="1" value="14" oninput="updateRadioCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Biên dự phòng fading thiết kế (Fade Margin)</span><span id="val-margin">12.0 dB</span></label>
+          <input type="range" id="sl-margin" min="6" max="20" step="1" value="12" oninput="updateRadioCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Kích thước khung dữ liệu RescuePod (Payload)</span><span id="val-payload">25 byte</span></label>
+          <input type="range" id="sl-payload" min="12" max="50" step="1" value="25" oninput="updateRadioCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Hệ số suy hao môi trường – Relay UAV 100 m (n_uav)</span><span id="val-nuav">2.6</span></label>
+          <input type="range" id="sl-nuav" min="2.0" max="3.2" step="0.1" value="2.6" oninput="updateRadioCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Hệ số suy hao môi trường – GW mặt đất 5 m (n_gnd)</span><span id="val-ngnd">3.3</span></label>
+          <input type="range" id="sl-ngnd" min="2.6" max="4.0" step="0.1" value="3.3" oninput="updateRadioCalc()" />
+        </div>
+
+        <div class="note-box">
+          <strong>Công thức sử dụng (Semtech AN1200.22 &amp; ITU-R P.525):</strong><br/>
+          • Độ nhạy thu: <code>S = -174 + 10·log10(BW) + NF(6 dB) + SNR_min(SF)</code>.<br/>
+          • Suy hao: <code>PL(d) = FSPL(0.1 km, 922 MHz) + 10·n·log10(d/0.1) + L_extra</code>.<br/>
+          • Tầm phủ tin cậy chỉ tính đến khoảng cách mà <code>RSSI - S ≥ Biên Fading</code>, tránh phóng đại tầm xa lý tưởng.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 3: COLLISIONS & 5G VS 4G ===================== -->
+  <section id="tab-net" class="tab-panel">
+    <div class="grid-equal">
+      <div class="card">
+        <div class="card-title"><span>Va chạm gói Monte Carlo (T_rep = 60 s, 25 B, 10 lượt, SEED=42)</span></div>
+        <svg id="svg-collision" viewBox="0 0 600 300" style="width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"></svg>
+        <table>
+          <thead>
+            <tr><th>Số nút N</th><th>Pure ALOHA 1 kênh SF9</th><th>Lý thuyết e^(-2G)</th><th>3 kênh + ADR (Tổng)</th><th>SOS Cấp 1 (lặp 1 lần)</th></tr>
+          </thead>
+          <tbody id="col-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Mô hình tham số Đường lên 5G vs 4G theo tải tế bào sau thiên tai</span></div>
+        <svg id="svg-5g4g" viewBox="0 0 600 300" style="width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"></svg>
+        <table>
+          <thead>
+            <tr><th>Tải ô (%)</th><th>4G chia sẻ (Mbps)</th><th>5G BE (Mbps / ms)</th><th>5G QoS/Slice (giả định)</th><th>Trạng thái 4G vs 8 Mbps</th></tr>
+          </thead>
+          <tbody id="net-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title"><span>Phân tích sai lệch điểm rơi RescuePod (Thả cao 6 m, UAV bay 4 m/s — Vì sao vòng lặp nhả chốt chạy CỤC BỘ trên UAV?)</span></div>
+      <table>
+        <thead>
+          <tr><th>Tốc độ gió ngang (m/s)</th><th>Thời gian rơi tự do 6 m (s)</th><th>Vòng lặp cục bộ UAV (~30 ms)</th><th>Điều khiển qua 5G (~100 ms)</th><th>Điều khiển qua 4G nghẽn (~600 ms)</th></tr>
+        </thead>
+        <tbody id="drift-table-body"></tbody>
+      </table>
+      <div class="note-box">
+        <strong>Giải thích thiết kế trung thực:</strong> Thay vì tuyên bố dùng 5G URLLC để bấm chốt thả từ xa (rủi ro jitter mạng di động công cộng), đội VVTT giữ vòng lặp nhả chốt chạy <strong>cục bộ trên UAV (~30 ms)</strong>. Mạng 5G đóng đúng vai trò cốt lõi là truyền luồng video H.265 1080p ROI (8 Mbps) về 5G MEC phân tích AI và làm Backhaul gom dữ liệu đa nút từ Relay UAV.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 4: BATTERY & AUDIT ===================== -->
+  <section id="tab-bat" class="tab-panel">
+    <div class="grid-equal">
+      <div class="card">
+        <div class="card-title"><span>Mô phỏng Ngân sách Pin RescuePod (Interactive)</span></div>
+        <div class="btn-group">
+          <button class="btn danger" onclick="setBatPreset('naive')">Không tối ưu (0.73 ngày)</button>
+          <button class="btn amber" onclick="setBatPreset('sos')">SOS Cấp 1 (13.38 ngày)</button>
+          <button class="btn green" onclick="setBatPreset('std')">Ngủ sâu Chuẩn (39.48 ngày)</button>
+        </div>
+
+        <div class="slider-row">
+          <label><span>Dung lượng pin 18650 (mAh) × 75% hữu dụng</span><span id="val-cap">2000 mAh (1500 hữu dụng)</span></label>
+          <input type="range" id="sl-cap" min="1200" max="3500" step="100" value="2000" oninput="updateBatCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Dòng ngủ sâu toàn mạch I_sleep (ESP32+SX1262+LDO+rò)</span><span id="val-sleep">250 µA</span></label>
+          <input type="range" id="sl-sleep" min="50" max="1000" step="50" value="250" oninput="updateBatCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Chu kỳ gửi bản tin LoRa SF9 (phút/tin)</span><span id="val-txmin">5 phút</span></label>
+          <input type="range" id="sl-txmin" min="1" max="15" step="1" value="5" oninput="updateBatCalc()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Chu kỳ cấp nguồn GPS lấy tọa độ (phút/lần, fix 25 s @ 35 mA)</span><span id="val-gpsmin">15 phút</span></label>
+          <input type="range" id="sl-gpsmin" min="2" max="30" step="1" value="15" oninput="updateBatCalc()" />
+        </div>
+
+        <div class="kpi-row" style="margin-top:10px;grid-template-columns:1fr 1fr;">
+          <div class="kpi-card green">
+            <div class="kpi-label">Dòng trung bình ước tính</div>
+            <div class="kpi-val" id="bat-iavg">-- mA</div>
+            <div class="kpi-sub">Đã tính MCU + Tx 14 dBm + Rx ACK + GPS + LED</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Thời gian sống ước tính</div>
+            <div class="kpi-val" id="bat-days">-- ngày</div>
+            <div class="kpi-sub" id="bat-hours">-- giờ (Mục tiêu ≥ 7 ngày cô lập lũ)</div>
+          </div>
+        </div>
+
+        <svg id="svg-battery" viewBox="0 0 560 190" style="width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px;"></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Bảng Kiểm toán Minh bạch Kỹ thuật (Đội VVTT – WIC 2026)</span></div>
+        <ul class="audit-list">
+          <li><strong>Bản chất số liệu:</strong> Toàn bộ số liệu trong Dashboard này được nạp trực tiếp từ <code>simulation_results_VVTT.json</code> (xuất từ <code>demo_simulation_5g_lora_VVTT.py</code>, hạt giống <code>SEED = 42</code>). Đây là <em>dữ liệu tổng hợp / mô phỏng</em> đúng quy định Vòng 1, không phải số liệu đo đạc thực địa từ nhà mạng.</li>
+          <li><strong>Tách biệt Kiến trúc chuẩn vs. PoC sinh viên:</strong> Chính sách 5G QoS / Network Slicing và trạm lưu động COW là giả định phối hợp nhà mạng ở giai đoạn triển khai chuẩn. Bản PoC kiểm chứng 30–90 ngày dùng SIM 5G thương mại để đo throughput/RTT thực tế.</li>
+          <li><strong>Giới hạn vật lý camera nhiệt (LWIR):</strong> Hồng ngoại không xuyên qua mái tôn hoặc bê tông; hệ thống phát hiện hiệu quả khi nạn nhân lộ trên mái nhà, ban công, gò đất hoặc mặt nước, đồng thời kết hợp RGB + lọc đa khung.</li>
+          <li><strong>Góc chúc anten BTS mặt đất:</strong> Do BTS mặt đất thường chúc xuống phục vụ mặt đất, UAV bay 50–100 m có nguy cơ rớt sóng/nhiễu liên tế bào. Giải pháp chuẩn khuyến nghị đặt trạm 5G lưu động (COW) / anten định hướng ở rìa vùng ngập và đo kiểm thực địa trước khi mở rộng.</li>
+          <li><strong>Chi phí thực tế RescuePod:</strong> Ước tính linh kiện lẻ tại Việt Nam cho bản mẫu (ESP32 + SX1262 + GPS + pin 18650 + vỏ IP67/EVA + nút bấm chống nước/còi/LED) vào khoảng <strong>450.000 – 800.000 đ/cục</strong> (giảm khi sản xuất loạt, có thể thu hồi tái sử dụng).</li>
+          <li><strong>Tuân thủ pháp lý:</strong> Không tự ý phát sóng ngoài giới hạn dải tần/công suất miễn phép (đối chiếu văn bản hiện hành của Cục Tần số) và chỉ bay thử UAV khi đủ giấy phép bay theo quy định pháp luật hiện hành.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const SIM_DATA = {"meta": {"project": "VVTT - WIC-2026 Flood Rescue 5G-LoRa Hybrid", "data_type": "DỮ LIỆU MÔ PHỎNG / TỔNG HỢP KỸ THUẬT (Synthetic Model Outputs)", "random_seed": 42, "freq_mhz": 922.0, "bw_khz": 125.0, "payload_bytes": 25, "p_tx_dbm": 14.0, "fade_margin_db": 12.0, "usable_battery_mah": 1500.0}, "lora_phy": [{"sf": 7, "t_sym_ms": 1.02, "toa_25B_ms": 61.7, "snr_min_db": -7.5, "sensitivity_dbm": -124.53, "max_path_loss_with_12dB_margin": 127.03}, {"sf": 8, "t_sym_ms": 2.05, "toa_25B_ms": 113.15, "snr_min_db": -10.0, "sensitivity_dbm": -127.03, "max_path_loss_with_12dB_margin": 129.53}, {"sf": 9, "t_sym_ms": 4.1, "toa_25B_ms": 205.82, "snr_min_db": -12.5, "sensitivity_dbm": -129.53, "max_path_loss_with_12dB_margin": 132.03}, {"sf": 10, "t_sym_ms": 8.19, "toa_25B_ms": 411.65, "snr_min_db": -15.0, "sensitivity_dbm": -132.03, "max_path_loss_with_12dB_margin": 134.53}, {"sf": 11, "t_sym_ms": 16.38, "toa_25B_ms": 823.3, "snr_min_db": -17.5, "sensitivity_dbm": -134.53, "max_path_loss_with_12dB_margin": 137.03}, {"sf": 12, "t_sym_ms": 32.77, "toa_25B_ms": 1482.75, "snr_min_db": -20.0, "sensitivity_dbm": -137.03, "max_path_loss_with_12dB_margin": 139.53}], "link_budget": {"curves": {"ground_gw_5m": [{"dist_km": 0.2, "path_loss_db": 95.67, "rssi_dbm": -81.17, "margin_sf7_db": 43.36, "margin_sf9_db": 48.36, "margin_sf12_db": 55.86, "fresnel_r1_m": 4.03}, {"dist_km": 0.5, "path_loss_db": 108.8, "rssi_dbm": -94.3, "margin_sf7_db": 30.23, "margin_sf9_db": 35.23, "margin_sf12_db": 42.73, "fresnel_r1_m": 6.38}, {"dist_km": 1.0, "path_loss_db": 118.73, "rssi_dbm": -104.23, "margin_sf7_db": 20.3, "margin_sf9_db": 25.3, "margin_sf12_db": 32.8, "fresnel_r1_m": 9.02}, {"dist_km": 2.0, "path_loss_db": 128.67, "rssi_dbm": -114.17, "margin_sf7_db": 10.36, "margin_sf9_db": 15.36, "margin_sf12_db": 22.86, "fresnel_r1_m": 12.75}, {"dist_km": 3.0, "path_loss_db": 134.48, "rssi_dbm": -119.98, "margin_sf7_db": 4.55, "margin_sf9_db": 9.55, "margin_sf12_db": 17.05, "fresnel_r1_m": 15.62}, {"dist_km": 4.0, "path_loss_db": 138.6, "rssi_dbm": -124.1, "margin_sf7_db": 0.43, "margin_sf9_db": 5.43, "margin_sf12_db": 12.93, "fresnel_r1_m": 18.04}, {"dist_km": 5.0, "path_loss_db": 141.8, "rssi_dbm": -127.3, "margin_sf7_db": -2.77, "margin_sf9_db": 2.23, "margin_sf12_db": 9.73, "fresnel_r1_m": 20.17}, {"dist_km": 6.0, "path_loss_db": 144.41, "rssi_dbm": -129.91, "margin_sf7_db": -5.38, "margin_sf9_db": -0.38, "margin_sf12_db": 7.12, "fresnel_r1_m": 22.09}, {"dist_km": 8.0, "path_loss_db": 148.54, "rssi_dbm": -134.04, "margin_sf7_db": -9.51, "margin_sf9_db": -4.51, "margin_sf12_db": 2.99, "fresnel_r1_m": 25.51}, {"dist_km": 10.0, "path_loss_db": 151.73, "rssi_dbm": -137.23, "margin_sf7_db": -12.7, "margin_sf9_db": -7.7, "margin_sf12_db": -0.2, "fresnel_r1_m": 28.52}, {"dist_km": 12.0, "path_loss_db": 154.35, "rssi_dbm": -139.85, "margin_sf7_db": -15.32, "margin_sf9_db": -10.32, "margin_sf12_db": -2.82, "fresnel_r1_m": 31.24}], "uav_relay_100m": [{"dist_km": 0.2, "path_loss_db": 93.56, "rssi_dbm": -79.06, "margin_sf7_db": 45.47, "margin_sf9_db": 50.47, "margin_sf12_db": 57.97, "fresnel_r1_m": 4.03}, {"dist_km": 0.5, "path_loss_db": 103.91, "rssi_dbm": -89.41, "margin_sf7_db": 35.12, "margin_sf9_db": 40.12, "margin_sf12_db": 47.62, "fresnel_r1_m": 6.38}, {"dist_km": 1.0, "path_loss_db": 111.73, "rssi_dbm": -97.23, "margin_sf7_db": 27.3, "margin_sf9_db": 32.3, "margin_sf12_db": 39.8, "fresnel_r1_m": 9.02}, {"dist_km": 2.0, "path_loss_db": 119.56, "rssi_dbm": -105.06, "margin_sf7_db": 19.47, "margin_sf9_db": 24.47, "margin_sf12_db": 31.97, "fresnel_r1_m": 12.75}, {"dist_km": 3.0, "path_loss_db": 124.14, "rssi_dbm": -109.64, "margin_sf7_db": 14.89, "margin_sf9_db": 19.89, "margin_sf12_db": 27.39, "fresnel_r1_m": 15.62}, {"dist_km": 4.0, "path_loss_db": 127.39, "rssi_dbm": -112.89, "margin_sf7_db": 11.64, "margin_sf9_db": 16.64, "margin_sf12_db": 24.14, "fresnel_r1_m": 18.04}, {"dist_km": 5.0, "path_loss_db": 129.91, "rssi_dbm": -115.41, "margin_sf7_db": 9.12, "margin_sf9_db": 14.12, "margin_sf12_db": 21.62, "fresnel_r1_m": 20.17}, {"dist_km": 6.0, "path_loss_db": 131.97, "rssi_dbm": -117.47, "margin_sf7_db": 7.06, "margin_sf9_db": 12.06, "margin_sf12_db": 19.56, "fresnel_r1_m": 22.09}, {"dist_km": 8.0, "path_loss_db": 135.21, "rssi_dbm": -120.71, "margin_sf7_db": 3.82, "margin_sf9_db": 8.82, "margin_sf12_db": 16.32, "fresnel_r1_m": 25.51}, {"dist_km": 10.0, "path_loss_db": 137.73, "rssi_dbm": -123.23, "margin_sf7_db": 1.3, "margin_sf9_db": 6.3, "margin_sf12_db": 13.8, "fresnel_r1_m": 28.52}, {"dist_km": 12.0, "path_loss_db": 139.79, "rssi_dbm": -125.29, "margin_sf7_db": -0.76, "margin_sf9_db": 4.24, "margin_sf12_db": 11.74, "fresnel_r1_m": 31.24}]}, "max_reliable_range_km": {"ground_gw_5m": {"SF7": 1.78, "SF9": 2.52, "SF10": 3.01, "SF12": 4.26}, "uav_relay_100m": {"SF7": 3.87, "SF9": 6.03, "SF10": 7.52, "SF12": 11.72}}, "fade_margin_db": 12.0}, "collision_study": [{"num_nodes": 10, "baseline_pdr_pct": 93.44, "baseline_theory_pct": 93.37, "baseline_crit_pdr_pct": 93.29, "proposed_pdr_pct": 99.62, "proposed_crit_pdr_pct": 100.0, "channel_load_G_single_ch": 0.0343}, {"num_nodes": 50, "baseline_pdr_pct": 70.91, "baseline_theory_pct": 70.96, "baseline_crit_pdr_pct": 71.65, "proposed_pdr_pct": 98.28, "proposed_crit_pdr_pct": 99.93, "channel_load_G_single_ch": 0.1715}, {"num_nodes": 100, "baseline_pdr_pct": 49.89, "baseline_theory_pct": 50.35, "baseline_crit_pdr_pct": 50.09, "proposed_pdr_pct": 96.4, "proposed_crit_pdr_pct": 99.78, "channel_load_G_single_ch": 0.343}, {"num_nodes": 200, "baseline_pdr_pct": 24.9, "baseline_theory_pct": 25.36, "baseline_crit_pdr_pct": 24.92, "proposed_pdr_pct": 92.93, "proposed_crit_pdr_pct": 99.24, "channel_load_G_single_ch": 0.6861}, {"num_nodes": 500, "baseline_pdr_pct": 3.16, "baseline_theory_pct": 3.24, "baseline_crit_pdr_pct": 3.21, "proposed_pdr_pct": 82.64, "proposed_crit_pdr_pct": 95.65, "channel_load_G_single_ch": 1.7152}], "battery_profiles": [{"mode": "Không tối ưu (GPS + OLED luôn bật)", "avg_current_mA": 85.5, "battery_life_hours": 17.5, "battery_life_days": 0.73, "assumption": "MCU thức ~38 mA + GPS 35 mA + OLED 12 mA + Tx tb 0.5 mA"}, {"mode": "Ngủ sâu Tiêu chuẩn (5 phút/tin, GPS/15 phút)", "avg_current_mA": 1.583, "battery_life_hours": 947.5, "battery_life_days": 39.48, "assumption": "LoRa SF9, Sleep 250 µA, GPS fix 25s/15p, LED 20ms/5s"}, {"mode": "Khẩn cấp Cấp 1 SOS (1 phút/tin, GPS/5 phút)", "avg_current_mA": 4.672, "battery_life_hours": 321.1, "battery_life_days": 13.38, "assumption": "LoRa SF9, Sleep 250 µA, GPS fix 25s/5p, LED/còi 60ms/4s"}], "net_5g_vs_4g": {"load_curves": [{"cell_load_pct": 20, "ul_4g_mbps": 19.9, "ul_5g_be_mbps": 81.33, "ul_5g_slice_mbps": 73.2, "req_adaptive_1080p_mbps": 8.0, "req_raw_4k_mbps": 25.0, "lat_4g_ms": 123.5, "lat_5g_be_ms": 80.5, "lat_5g_slice_ms": 76.2, "status_4g": "Đạt", "status_5g_be": "Đạt", "status_5g_slice": "Đạt (QoS)"}, {"cell_load_pct": 40, "ul_4g_mbps": 9.28, "ul_5g_be_mbps": 38.2, "ul_5g_slice_mbps": 34.38, "req_adaptive_1080p_mbps": 8.0, "req_raw_4k_mbps": 25.0, "lat_4g_ms": 318.1, "lat_5g_be_ms": 82.7, "lat_5g_slice_ms": 78.0, "status_4g": "Đạt", "status_5g_be": "Đạt", "status_5g_slice": "Đạt (QoS)"}, {"cell_load_pct": 60, "ul_4g_mbps": 4.82, "ul_5g_be_mbps": 19.97, "ul_5g_slice_mbps": 17.98, "req_adaptive_1080p_mbps": 8.0, "req_raw_4k_mbps": 25.0, "lat_4g_ms": null, "lat_5g_be_ms": 88.4, "lat_5g_slice_ms": 83.0, "status_4g": "Nghẽn (<8 Mbps)", "status_5g_be": "Đạt", "status_5g_slice": "Đạt (QoS)"}, {"cell_load_pct": 75, "ul_4g_mbps": 3.2, "ul_5g_be_mbps": 13.33, "ul_5g_slice_mbps": 15.0, "req_adaptive_1080p_mbps": 8.0, "req_raw_4k_mbps": 25.0, "lat_4g_ms": null, "lat_5g_be_ms": 100.0, "lat_5g_slice_ms": 86.4, "status_4g": "Nghẽn (<8 Mbps)", "status_5g_be": "Đạt", "status_5g_slice": "Đạt (QoS)"}, {"cell_load_pct": 85, "ul_4g_mbps": 2.51, "ul_5g_be_mbps": 10.5, "ul_5g_slice_mbps": 15.0, "req_adaptive_1080p_mbps": 8.0, "req_raw_4k_mbps": 25.0, "lat_4g_ms": null, "lat_5g_be_ms": 123.7, "lat_5g_slice_ms": 86.4, "status_4g": "Nghẽn (<8 Mbps)", "status_5g_be": "Đạt", "status_5g_slice": "Đạt (QoS)"}, {"cell_load_pct": 92, "ul_4g_mbps": 2.15, "ul_5g_be_mbps": 9.0, "ul_5g_slice_mbps": 15.0, "req_adaptive_1080p_mbps": 8.0, "req_raw_4k_mbps": 25.0, "lat_4g_ms": null, "lat_5g_be_ms": 191.0, "lat_5g_slice_ms": 86.4, "status_4g": "Nghẽn (<8 Mbps)", "status_5g_be": "Đạt", "status_5g_slice": "Đạt (QoS)"}], "drop_drift_analysis": [{"wind_ms": 2.0, "fall_time_6m_s": 1.11, "err_local_loop_30ms_m": 0.61, "err_5g_slice_100ms_m": 0.89, "err_4g_congested_600ms_m": 2.89}, {"wind_ms": 4.0, "fall_time_6m_s": 1.11, "err_local_loop_30ms_m": 1.09, "err_5g_slice_100ms_m": 1.37, "err_4g_congested_600ms_m": 3.37}, {"wind_ms": 6.0, "fall_time_6m_s": 1.11, "err_local_loop_30ms_m": 1.58, "err_5g_slice_100ms_m": 1.86, "err_4g_congested_600ms_m": 3.86}, {"wind_ms": 8.0, "fall_time_6m_s": 1.11, "err_local_loop_30ms_m": 2.07, "err_5g_slice_100ms_m": 2.35, "err_4g_congested_600ms_m": 4.35}]}, "rescue_scenario": {"grid_size_m": 4000, "gateway_pos": {"x": 2000.0, "y": 2000.0, "alt_m": 100}, "base_pos": {"x": 250.0, "y": 350.0}, "victims": [{"id": "RP-01", "x": 1150, "y": 1400, "priority": 1, "label": "SOS Y tế (Người già)", "people": 3, "wait_min": 18, "zone": "Mái tôn khu A", "dist_to_gw_km": 1.04, "rssi_dbm": -97.7, "snr_db": 19.3, "sf": 7, "toa_ms": 61.7, "link_margin_db": 26.8, "score": 129.4}, {"id": "RP-02", "x": 2850, "y": 1100, "priority": 2, "label": "Cần nước & thực phẩm", "people": 4, "wait_min": 12, "zone": "Tầng 2 khu B", "dist_to_gw_km": 1.24, "rssi_dbm": -99.6, "snr_db": 17.4, "sf": 7, "toa_ms": 61.7, "link_margin_db": 24.9, "score": 59.6}, {"id": "RP-03", "x": 3450, "y": 2900, "priority": 1, "label": "SOS Y tế (Trẻ em, nước dâng)", "people": 2, "wait_min": 25, "zone": "Mái ngói khu C", "dist_to_gw_km": 1.71, "rssi_dbm": -103.3, "snr_db": 13.8, "sf": 8, "toa_ms": 113.2, "link_margin_db": 23.8, "score": 130.0}, {"id": "RP-04", "x": 900, "y": 2950, "priority": 2, "label": "Đang đói / cần thuốc", "people": 2, "wait_min": 10, "zone": "Sân thượng khu D", "dist_to_gw_km": 1.45, "rssi_dbm": -101.5, "snr_db": 15.6, "sf": 8, "toa_ms": 113.2, "link_margin_db": 25.6, "score": 48.0}, {"id": "RP-05", "x": 2350, "y": 2650, "priority": 1, "label": "SOS Y tế (Chấn thương)", "people": 1, "wait_min": 30, "zone": "Gò đất khu E", "dist_to_gw_km": 0.74, "rssi_dbm": -93.8, "snr_db": 23.2, "sf": 7, "toa_ms": 61.7, "link_margin_db": 30.7, "score": 129.0}, {"id": "RP-06", "x": 1600, "y": 3350, "priority": 2, "label": "Cần nước uống", "people": 5, "wait_min": 15, "zone": "Mái nhà khu F", "dist_to_gw_km": 1.41, "rssi_dbm": -101.1, "snr_db": 15.9, "sf": 8, "toa_ms": 113.2, "link_margin_db": 25.9, "score": 67.0}, {"id": "RP-07", "x": 3100, "y": 1950, "priority": 1, "label": "SOS Y tế (Nước lút mái)", "people": 4, "wait_min": 22, "zone": "Cụm nhà khu G", "dist_to_gw_km": 1.1, "rssi_dbm": -98.3, "snr_db": 18.7, "sf": 7, "toa_ms": 61.7, "link_margin_db": 26.2, "score": 137.6}, {"id": "RP-08", "x": 650, "y": 1900, "priority": 2, "label": "Đang đói / tạm an toàn", "people": 3, "wait_min": 8, "zone": "Tầng 2 khu H", "dist_to_gw_km": 1.35, "rssi_dbm": -100.7, "snr_db": 16.4, "sf": 8, "toa_ms": 113.2, "link_margin_db": 26.4, "score": 51.4}, {"id": "RP-09", "x": 2150, "y": 950, "priority": 2, "label": "Cần nước & lương thực", "people": 2, "wait_min": 14, "zone": "Đường cao khu I", "dist_to_gw_km": 1.06, "rssi_dbm": -97.9, "snr_db": 19.1, "sf": 7, "toa_ms": 61.7, "link_margin_db": 26.6, "score": 51.2}, {"id": "RP-10", "x": 3600, "y": 1450, "priority": 1, "label": "SOS Y tế (Phụ nữ mang thai)", "people": 2, "wait_min": 28, "zone": "Nhà ngập sâu khu J", "dist_to_gw_km": 1.69, "rssi_dbm": -103.2, "snr_db": 13.9, "sf": 8, "toa_ms": 113.2, "link_margin_db": 23.9, "score": 132.4}, {"id": "RP-11", "x": 1400, "y": 2250, "priority": 2, "label": "Cần pin / nước", "people": 3, "wait_min": 11, "zone": "Sân thượng khu K", "dist_to_gw_km": 0.65, "rssi_dbm": -92.4, "snr_db": 24.7, "sf": 7, "toa_ms": 61.7, "link_margin_db": 32.2, "score": 53.8}, {"id": "RP-12", "x": 2700, "y": 3500, "priority": 2, "label": "Cần thực phẩm", "people": 6, "wait_min": 9, "zone": "Nhà cộng đồng khu L", "dist_to_gw_km": 1.66, "rssi_dbm": -102.9, "snr_db": 14.1, "sf": 8, "toa_ms": 113.2, "link_margin_db": 24.1, "score": 67.2}], "dispatch_fifo_mc1000": {"strategy": "Trung bình 1.000 kịch bản FIFO ngẫu nhiên (không phân loại SOS)", "avg_critical_arrival_min": 43.5, "max_critical_arrival_min": 71.6, "total_mission_min": 85.4, "total_distance_km": 23.23}, "dispatch_priority": {"strategy": "Ưu tiên 5G-LoRa Dashboard", "avg_critical_arrival_min": 17.5, "max_critical_arrival_min": 28.8, "total_mission_min": 67.1, "total_distance_km": 14.97, "boats": [{"name": "Xuồng A", "x": 900, "y": 2950, "time_min": 64.3, "dist_km": 7.12, "route": ["RP-01", "RP-05", "RP-03", "RP-12", "RP-06", "RP-04"]}, {"name": "Xuồng B", "x": 650, "y": 1900, "time_min": 67.1, "dist_km": 7.85, "route": ["RP-07", "RP-10", "RP-02", "RP-09", "RP-11", "RP-08"]}], "log": [{"id": "RP-01", "boat": "Xuồng A", "priority": 1, "arrival_min": 5.5, "dist_leg_km": 1.38}, {"id": "RP-07", "boat": "Xuồng B", "priority": 1, "arrival_min": 13.0, "dist_leg_km": 3.27}, {"id": "RP-05", "boat": "Xuồng A", "priority": 1, "arrival_min": 18.4, "dist_leg_km": 1.73}, {"id": "RP-10", "boat": "Xuồng B", "priority": 1, "arrival_min": 21.8, "dist_leg_km": 0.71}, {"id": "RP-03", "boat": "Xuồng A", "priority": 1, "arrival_min": 28.8, "dist_leg_km": 1.13}, {"id": "RP-02", "boat": "Xuồng B", "priority": 2, "arrival_min": 31.1, "dist_leg_km": 0.83}, {"id": "RP-12", "boat": "Xuồng A", "priority": 2, "arrival_min": 38.7, "dist_leg_km": 0.96}, {"id": "RP-09", "boat": "Xuồng B", "priority": 2, "arrival_min": 39.9, "dist_leg_km": 0.72}, {"id": "RP-06", "boat": "Xuồng A", "priority": 2, "arrival_min": 49.1, "dist_leg_km": 1.11}, {"id": "RP-11", "boat": "Xuồng B", "priority": 2, "arrival_min": 51.9, "dist_leg_km": 1.5}, {"id": "RP-04", "boat": "Xuồng A", "priority": 2, "arrival_min": 58.3, "dist_leg_km": 0.81}, {"id": "RP-08", "boat": "Xuồng B", "priority": 2, "arrival_min": 61.1, "dist_leg_km": 0.83}]}}};
+
+let currentPods = JSON.parse(JSON.stringify(SIM_DATA.rescue_scenario.victims));
+let selectedPodId = "RP-01";
+let currentStrategy = "priority";
+let currentDispatch = null;
+let animTimer = null;
+let animPlaying = false;
+let animTimeMin = 0.0;
+const BOAT_SPEED_MPS = 4.2;
+const SERVICE_MIN = 6.0;
+const BASE_POS = SIM_DATA.rescue_scenario.base_pos;
+const GW_POS = SIM_DATA.rescue_scenario.gateway_pos;
+let eventSeq = 100;
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+const SNR_REQ = {7:-7.5, 8:-10.0, 9:-12.5, 10:-15.0, 11:-17.5, 12:-20.0};
+
+function loraToAms(sf, bwHz=125000, payloadBytes=25, cr=1, preamble=8) {
+  const tSym = (Math.pow(2, sf) / bwHz) * 1000.0;
+  const de = tSym > 16.0 ? 1 : 0;
+  const tPre = (preamble + 4.25) * tSym;
+  const num = 8 * payloadBytes - 4 * sf + 28 + 16;
+  const den = 4 * (sf - 2 * de);
+  const paySym = 8 + Math.max(Math.ceil(num / den) * (cr + 4), 0);
+  return tPre + paySym * tSym;
+}
+
+function loraSens(sf, bwHz=125000, nf=6.0) {
+  return -174.0 + 10.0 * Math.log10(bwHz) + nf + SNR_REQ[sf];
+}
+
+function fsplDb(dKm, fMhz=922.0) {
+  return 20.0 * Math.log10(Math.max(dKm, 1e-4)) + 20.0 * Math.log10(fMhz) + 32.44;
+}
+
+function pathLossDb(dKm, n, lExtra, d0=0.1) {
+  if (dKm <= d0) return fsplDb(dKm) + lExtra;
+  return fsplDb(d0) + 10.0 * n * Math.log10(dKm / d0) + lExtra;
+}
+
+function recomputeScores() {
+  currentPods.forEach(v => {
+    v.score = Math.round(((v.priority === 1 ? 100.0 : 30.0) + v.people * 5.0 + v.wait_min * 0.8) * 10) / 10;
+  });
+}
+
+function computeDispatch(strategy) {
+  recomputeScores();
+  const boats = [
+    { name: "Xuồng A", color: "#0e7490", x: BASE_POS.x, y: BASE_POS.y, time_min: 0.0, dist_km: 0.0, route: [], legs: [] },
+    { name: "Xuồng B", color: "#b45309", x: BASE_POS.x, y: BASE_POS.y, time_min: 0.0, dist_km: 0.0, route: [], legs: [] }
+  ];
+  let pending = currentPods.map(p => ({ ...p }));
+  if (strategy === "fifo") {
+    for (let i = pending.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pending[i], pending[j]] = [pending[j], pending[i]];
+    }
+  }
+  const log = [];
+  while (pending.length > 0) {
+    const boat = boats[0].time_min <= boats[1].time_min ? boats[0] : boats[1];
+    let chosenIdx = 0;
+    if (strategy === "priority") {
+      let bestVal = -1e9;
+      pending.forEach((v, idx) => {
+        const dKm = Math.hypot(v.x - boat.x, v.y - boat.y) / 1000.0;
+        const val = v.score - dKm * 10.0;
+        if (val > bestVal) { bestVal = val; chosenIdx = idx; }
+      });
+    }
+    const v = pending.splice(chosenIdx, 1)[0];
+    const startX = boat.x, startY = boat.y;
+    const departMin = boat.time_min;
+    const dKm = Math.hypot(v.x - startX, v.y - startY) / 1000.0;
+    const travelMin = (dKm * 1000.0) / BOAT_SPEED_MPS / 60.0;
+    const arrival = departMin + travelMin;
+    boat.legs.push({
+      id: v.id, sx: startX, sy: startY, ex: v.x, ey: v.y,
+      tStart: departMin, tArrive: arrival, tDone: arrival + SERVICE_MIN,
+      priority: v.priority, people: v.people
+    });
+    boat.x = v.x; boat.y = v.y;
+    boat.dist_km += dKm;
+    boat.time_min = arrival + SERVICE_MIN;
+    boat.route.push(v.id);
+    log.push({ id: v.id, boat: boat.name, priority: v.priority, arrival_min: Math.round(arrival * 10) / 10, dist_leg_km: Math.round(dKm * 100) / 100 });
+  }
+  const critArr = log.filter(e => e.priority === 1).map(e => e.arrival_min);
+  return {
+    strategy,
+    avg_crit: critArr.length ? Math.round((critArr.reduce((a,b)=>a+b,0)/critArr.length)*10)/10 : 0,
+    max_crit: critArr.length ? Math.round(Math.max(...critArr)*10)/10 : 0,
+    total_min: Math.round(Math.max(boats[0].time_min, boats[1].time_min)*10)/10,
+    total_km: Math.round((boats[0].dist_km + boats[1].dist_km)*100)/100,
+    boats,
+    log
+  };
+}
+
+function getBoatPosAt(boat, t) {
+  for (const leg of boat.legs) {
+    if (t <= leg.tArrive) {
+      const f = Math.max(0, Math.min(1, (t - leg.tStart) / Math.max(leg.tArrive - leg.tStart, 1e-6)));
+      return { x: leg.sx + (leg.ex - leg.sx) * f, y: leg.sy + (leg.ey - leg.sy) * f, status: "Di chuyển → " + leg.id };
+    }
+    if (t <= leg.tDone) {
+      return { x: leg.ex, y: leg.ey, status: "Đang đón " + leg.id };
+    }
+  }
+  return { x: boat.x, y: boat.y, status: "Hoàn tất" };
+}
+
+function getRescuedSet(t) {
+  const s = new Set();
+  let people = 0;
+  currentDispatch.boats.forEach(b => {
+    b.legs.forEach(leg => {
+      if (t >= leg.tArrive && t > 0) { s.add(leg.id); people += leg.people; }
+    });
+  });
+  return { set: s, people };
+}
+
+function mapX(xm) { return 48 + (xm / 4000.0) * 556; }
+function mapY(ym) { return 462 - (ym / 4000.0) * 424; }
+
+function renderGIS() {
+  const svg = document.getElementById("gis-svg");
+  const rescued = getRescuedSet(animTimeMin);
+  const mc = SIM_DATA.rescue_scenario.dispatch_fifo_mc1000;
+
+  document.getElementById("kpi-avg-crit").textContent = currentDispatch.avg_crit.toFixed(1) + " phút";
+  const pctAvg = Math.round(((currentDispatch.avg_crit - mc.avg_critical_arrival_min) / mc.avg_critical_arrival_min) * 100);
+  document.getElementById("kpi-avg-diff").textContent = `So với FIFO MC-1000 (${mc.avg_critical_arrival_min} ph): ${pctAvg > 0 ? "+" : ""}${pctAvg}%`;
+
+  document.getElementById("kpi-max-crit").textContent = currentDispatch.max_crit.toFixed(1) + " phút";
+  const pctMax = Math.round(((currentDispatch.max_crit - mc.max_critical_arrival_min) / mc.max_critical_arrival_min) * 100);
+  document.getElementById("kpi-max-diff").textContent = `So với FIFO MC-1000 (${mc.max_critical_arrival_min} ph): ${pctMax > 0 ? "+" : ""}${pctMax}%`;
+
+  document.getElementById("kpi-total-time").textContent = currentDispatch.total_min.toFixed(1) + " phút";
+  document.getElementById("kpi-total-dist").textContent = `Tổng quãng đường 2 xuồng: ${currentDispatch.total_km.toFixed(2)} km (FIFO MC: ${mc.total_distance_km} km)`;
+
+  document.getElementById("kpi-clock").textContent = animTimeMin.toFixed(1).padStart(4, "0") + " phút";
+  document.getElementById("kpi-rescued").textContent = `Đã đón: ${rescued.set.size} / ${currentPods.length} cụm (${rescued.people} người)`;
+
+  let out = "";
+  for (let km = 0; km <= 4; km++) {
+    const gx = mapX(km * 1000);
+    const gy = mapY(km * 1000);
+    out += `<line x1="${gx}" y1="38" x2="${gx}" y2="462" stroke="#cbd5e1" stroke-width="0.9"/>`;
+    out += `<line x1="48" y1="${gy}" x2="604" y2="${gy}" stroke="#cbd5e1" stroke-width="0.9"/>`;
+    out += `<text x="${gx}" y="480" font-size="10.5" text-anchor="middle" fill="#475569">${km}.0 km</text>`;
+    out += `<text x="38" y="${gy+4}" font-size="10.5" text-anchor="end" fill="#475569">${km}.0</text>`;
+  }
+  out += `<text x="326" y="495" font-size="10.5" text-anchor="middle" fill="#334155" font-weight="600">Trục Đông – Tây mô phỏng (km)</text>`;
+  out += `<text x="14" y="250" font-size="10.5" text-anchor="middle" fill="#334155" font-weight="600" transform="rotate(-90 14 250)">Trục Bắc – Nam (km)</text>`;
+
+  const gwx = mapX(GW_POS.x), gwy = mapY(GW_POS.y);
+  const rx = (2000/4000)*556, ry = (2000/4000)*424;
+  out += `<ellipse cx="${gwx}" cy="${gwy}" rx="${rx}" ry="${ry}" fill="#dbeafe" fill-opacity="0.45" stroke="#0e7490" stroke-dasharray="6,4" stroke-width="1.2"/>`;
+
+  currentDispatch.boats.forEach(b => {
+    let pts = `${mapX(BASE_POS.x)},${mapY(BASE_POS.y)}`;
+    b.legs.forEach(l => { pts += ` ${mapX(l.ex)},${mapY(l.ey)}`; });
+    out += `<polyline points="${pts}" fill="none" stroke="${b.color}" stroke-width="2.6" stroke-opacity="0.82"/>`;
+  });
+
+  const bx = mapX(BASE_POS.x), by = mapY(BASE_POS.y);
+  out += `<rect x="${bx-9}" y="${by-9}" width="18" height="18" rx="3" fill="#0f2942" stroke="#fff" stroke-width="2"/>`;
+  out += `<text x="${bx+13}" y="${by+4}" font-size="10" font-weight="700" fill="#0f2942">Trạm xuồng</text>`;
+
+  out += `<polygon points="${gwx},${gwy-12} ${gwx-11},${gwy+9} ${gwx+11},${gwy+9}" fill="#047857" stroke="#0f2942" stroke-width="1.6"/>`;
+  out += `<text x="${gwx}" y="${gwy+22}" font-size="9.8" text-anchor="middle" font-weight="700" fill="#047857">Relay UAV GW (100 m)</text>`;
+
+  const stepMap = {};
+  currentDispatch.boats.forEach(b => { b.route.forEach((id, i) => { stepMap[id] = { idx: i+1, boat: b.name }; }); });
+
+  currentPods.forEach(v => {
+    const px = mapX(v.x), py = mapY(v.y);
+    const isRescued = rescued.set.has(v.id);
+    const isSel = v.id === selectedPodId;
+    const fill = isRescued ? "#047857" : (v.priority === 1 ? "#b91c1c" : "#d97706");
+    if (v.priority === 1 && !isRescued) {
+      out += `<circle cx="${px}" cy="${py}" r="16" fill="none" stroke="#ef4444" stroke-width="2" class="pulse"/>`;
+    }
+    if (isSel) {
+      out += `<circle cx="${px}" cy="${py}" r="15" fill="none" stroke="#0f2942" stroke-width="2.5" stroke-dasharray="3,2"/>`;
+    }
+    out += `<g style="cursor:pointer;" onclick="selectPod('${v.id}')">`;
+    out += `<circle cx="${px}" cy="${py}" r="${v.priority===1?11:9.5}" fill="${fill}" stroke="#0f2942" stroke-width="1.6"/>`;
+    out += `<text x="${px}" y="${py+3.5}" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">${isRescued ? "✓" : stepMap[v.id].idx}</text>`;
+    const lx = v.x > 3300 ? px - 14 : px + 14;
+    const anchor = v.x > 3300 ? "end" : "start";
+    out += `<text x="${lx}" y="${py+3}" font-size="9.8" font-weight="700" fill="#0f2942" text-anchor="${anchor}">${v.id} (${v.people}ng)</text>`;
+    out += `</g>`;
+  });
+
+  if (animTimeMin > 0) {
+    currentDispatch.boats.forEach((b, bi) => {
+      const pos = getBoatPosAt(b, animTimeMin);
+      const bpx = mapX(pos.x), bpy = mapY(pos.y);
+      out += `<circle cx="${bpx}" cy="${bpy}" r="9" fill="#fff" stroke="${b.color}" stroke-width="3"/>`;
+      out += `<text x="${bpx}" y="${bpy+3.5}" font-size="9" font-weight="900" fill="${b.color}" text-anchor="middle">${bi===0?"A":"B"}</text>`;
+    });
+  }
+
+  svg.innerHTML = out;
+  renderPodTable();
+  renderInspector();
+}
+
+function renderPodTable() {
+  const arrMap = {};
+  currentDispatch.log.forEach(e => { arrMap[e.id] = e; });
+  const tb = document.getElementById("pod-table-body");
+  tb.innerHTML = currentPods.map(v => {
+    const a = arrMap[v.id];
+    const cls = (v.id === selectedPodId ? "clickable selected" : "clickable");
+    return `<tr class="${cls}" onclick="selectPod('${v.id}')">
+      <td><strong>${v.id}</strong></td>
+      <td class="left">${v.label}</td>
+      <td><span class="tag ${v.priority===1?'p1':'p2'}">Cấp ${v.priority}</span></td>
+      <td>${v.people}</td>
+      <td>${v.rssi_dbm.toFixed(1)}</td>
+      <td>SF${v.sf}</td>
+      <td>+${v.link_margin_db.toFixed(1)}</td>
+      <td>${v.score.toFixed(1)}</td>
+      <td>${a.boat} (${a.arrival_min} ph)</td>
+    </tr>`;
+  }).join("");
+}
+
+function buildHexFrame(v) {
+  const idNum = parseInt(v.id.replace("RP-", ""), 10) || 1;
+  const hx = (n, bytes) => (n >>> 0).toString(16).toUpperCase().padStart(bytes*2, "0");
+  const latInt = 10750000 + Math.round(v.y * 9);
+  const lonInt = 106650000 + Math.round(v.x * 9);
+  const statusByte = v.priority === 1 ? 0x01 : 0x02;
+  const batPct = Math.max(72, 98 - (idNum * 2));
+  const seq = eventSeq + idNum;
+  const ts = 0x69554A00 + seq;
+  const hmac = (0xA7C10000 ^ (idNum * 0x13579) ^ (statusByte << 8) ^ v.people) >>> 0;
+  return [
+    hx(idNum, 2), hx(latInt, 4), hx(lonInt, 4), hx(statusByte, 1),
+    hx(v.people, 1), hx(batPct, 1), hx(seq, 2), hx((v.sf << 4) | 0x01, 2),
+    hx(ts, 4), hx(hmac, 4)
+  ].join(" ");
+}
+
+function renderInspector() {
+  const v = currentPods.find(p => p.id === selectedPodId) || currentPods[0];
+  document.getElementById("sel-id").textContent = v.id;
+  const badge = document.getElementById("sel-badge");
+  badge.textContent = v.priority === 1 ? "SOS Y tế Cấp 1" : "Nhu yếu phẩm Cấp 2";
+  badge.className = "tag " + (v.priority === 1 ? "p1" : "p2");
+  document.getElementById("sel-zone").textContent = v.zone;
+  document.getElementById("sel-coord").textContent = `(${(v.x/1000).toFixed(2)} km, ${(v.y/1000).toFixed(2)} km)`;
+  document.getElementById("sel-dist").textContent = v.dist_to_gw_km.toFixed(2) + " km";
+  document.getElementById("sel-rf").textContent = `${v.rssi_dbm.toFixed(1)} dBm / +${v.snr_db.toFixed(1)} dB`;
+  document.getElementById("sel-sf").textContent = `SF${v.sf} • ${v.toa_ms.toFixed(1)} ms`;
+  document.getElementById("sel-margin").textContent = `+${v.link_margin_db.toFixed(1)} dB / ${v.score.toFixed(1)} đ`;
+  document.getElementById("sel-hex").textContent = `[25B] ${buildHexFrame(v)}`;
+}
+
+function appendLog(msg, tagCls="p1", tagTxt="LoRa→5G") {
+  const box = document.getElementById("event-log");
+  const now = new Date();
+  const ts = now.toTimeString().split(" ")[0];
+  const div = document.createElement("div");
+  div.className = "log-entry";
+  div.innerHTML = `<span style="color:#64748b;">[${ts}]</span> <span class="tag ${tagCls}">${tagTxt}</span> ${msg}`;
+  box.prepend(div);
+}
+
+function selectPod(id) {
+  selectedPodId = id;
+  renderGIS();
+}
+
+function simPodButton(action) {
+  const v = currentPods.find(p => p.id === selectedPodId);
+  if (!v) return;
+  eventSeq++;
+  if (action === "sos1") {
+    v.priority = 1; v.label = "SOS Y tế khẩn cấp (Nút Đỏ)";
+    appendLog(`<strong>${v.id}</strong> bấm nút ĐỎ (SOS Cấp 1, lặp 1 lần khác kênh) → cập nhật tuyến ưu tiên ngay.`, "p1", "SOS Cấp 1");
+  } else if (action === "sos2") {
+    v.priority = 2; v.label = "Cần nước & lương thực (Nút Xanh)";
+    appendLog(`<strong>${v.id}</strong> bấm nút XANH (Nhu yếu phẩm Cấp 2) → tính lại điểm ưu tiên.`, "p2", "Cấp 2");
+  } else if (action === "add_p") {
+    v.people = Math.min(15, v.people + 1);
+    appendLog(`<strong>${v.id}</strong> bấm nút VÀNG tăng số người lên <strong>${v.people} người</strong>.`, "p2", "Số người");
+  } else if (action === "sub_p") {
+    v.people = Math.max(1, v.people - 1);
+    appendLog(`<strong>${v.id}</strong> điều chỉnh số người còn <strong>${v.people} người</strong>.`, "p2", "Số người");
+  } else if (action === "ack") {
+    appendLog(`Relay UAV gửi <strong>ACK 2 chiều</strong> xuống <strong>${v.id}</strong> (SF${v.sf}, ToA ${v.toa_ms} ms) → LED xanh + rung báo nạn nhân.`, "ack", "ACK 2 chiều");
+    renderInspector();
+    return;
+  }
+  currentDispatch = computeDispatch(currentStrategy);
+  renderGIS();
+}
+
+function setStrategy(strat) {
+  currentStrategy = strat;
+  document.getElementById("btn-mode-prio").classList.toggle("active-mode", strat === "priority");
+  document.getElementById("btn-mode-fifo").classList.toggle("active-mode", strat === "fifo");
+  document.getElementById("mode-badge").textContent = strat === "priority"
+    ? "Chế độ: Ưu tiên 5G–LoRa Dashboard"
+    : "Chế độ: 1 mẫu FIFO ngẫu nhiên (So với TB MC-1000 = 43.5 ph)";
+  resetAnim();
+  currentDispatch = computeDispatch(strat);
+  renderGIS();
+}
+
+function togglePlay() {
+  if (animPlaying) {
+    clearInterval(animTimer);
+    animPlaying = false;
+    document.getElementById("btn-play").textContent = "▶ Tiếp tục mô phỏng";
+  } else {
+    if (animTimeMin >= currentDispatch.total_min) animTimeMin = 0;
+    animPlaying = true;
+    document.getElementById("btn-play").textContent = "⏸ Tạm dừng";
+    animTimer = setInterval(() => {
+      animTimeMin += 0.45;
+      if (animTimeMin >= currentDispatch.total_min) {
+        animTimeMin = currentDispatch.total_min;
+        clearInterval(animTimer);
+        animPlaying = false;
+        document.getElementById("btn-play").textContent = "▶ Chạy lại mô phỏng";
+      }
+      renderGIS();
+    }, 80);
+  }
+}
+
+function resetAnim() {
+  clearInterval(animTimer);
+  animPlaying = false;
+  animTimeMin = 0.0;
+  document.getElementById("btn-play").textContent = "▶ Chạy mô phỏng xuồng";
+  renderGIS();
+}
+
+function resetPods() {
+  currentPods = JSON.parse(JSON.stringify(SIM_DATA.rescue_scenario.victims));
+  currentStrategy = "priority";
+  document.getElementById("btn-mode-prio").classList.add("active-mode");
+  document.getElementById("btn-mode-fifo").classList.remove("active-mode");
+  resetAnim();
+  currentDispatch = computeDispatch("priority");
+  appendLog("Đã khôi phục toàn bộ 12 cụm nạn nhân gốc (SEED=42).", "ack", "Hệ thống");
+  renderGIS();
+}
+
+function resetRadioSliders() {
+  document.getElementById("sl-ptx").value = 14;
+  document.getElementById("sl-lextra").value = 14;
+  document.getElementById("sl-margin").value = 12;
+  document.getElementById("sl-payload").value = 25;
+  document.getElementById("sl-nuav").value = 2.6;
+  document.getElementById("sl-ngnd").value = 3.3;
+  updateRadioCalc();
+}
+
+function maxRangeKm(eirpEff, sens, fadeMargin, n, lExtra) {
+  let dMax = 0.05;
+  for (let step = 1; step <= 2500; step++) {
+    const d = step * 0.01;
+    const rssi = eirpEff - pathLossDb(d, n, lExtra);
+    if (rssi - sens >= fadeMargin) dMax = d;
+    else break;
+  }
+  return dMax;
+}
+
+function updateRadioCalc() {
+  const ptx = parseFloat(document.getElementById("sl-ptx").value);
+  const lextra = parseFloat(document.getElementById("sl-lextra").value);
+  const margin = parseFloat(document.getElementById("sl-margin").value);
+  const payload = parseInt(document.getElementById("sl-payload").value, 10);
+  const nuav = parseFloat(document.getElementById("sl-nuav").value);
+  const ngnd = parseFloat(document.getElementById("sl-ngnd").value);
+
+  document.getElementById("val-ptx").textContent = ptx.toFixed(1) + " dBm";
+  document.getElementById("val-lextra").textContent = lextra.toFixed(1) + " dB";
+  document.getElementById("val-margin").textContent = margin.toFixed(1) + " dB";
+  document.getElementById("val-payload").textContent = payload + " byte";
+  document.getElementById("val-nuav").textContent = nuav.toFixed(1);
+  document.getElementById("val-ngnd").textContent = ngnd.toFixed(1);
+
+  const eirpEff = ptx + 0.0 + 2.0 - 1.5;
+
+  const tb = document.getElementById("phy-table-body");
+  let rowsHtml = "";
+  for (let sf = 7; sf <= 12; sf++) {
+    const tsym = (Math.pow(2, sf) / 125000.0) * 1000.0;
+    const toa = loraToAms(sf, 125000, payload);
+    const sens = loraSens(sf);
+    const maxPl = eirpEff - sens - margin;
+    const rg = maxRangeKm(eirpEff, sens, margin, ngnd, lextra);
+    const ru = maxRangeKm(eirpEff, sens, margin, nuav, lextra);
+    rowsHtml += `<tr>
+      <td><strong>SF${sf}</strong></td>
+      <td>${tsym.toFixed(2)}</td>
+      <td>${toa.toFixed(2)}</td>
+      <td>${sens.toFixed(2)}</td>
+      <td>${maxPl.toFixed(2)}</td>
+      <td>${rg.toFixed(2)} km</td>
+      <td><strong style="color:#0e7490;">${ru.toFixed(2)} km</strong></td>
+    </tr>`;
+  }
+  tb.innerHTML = rowsHtml;
+
+  const svg = document.getElementById("svg-linkbudget");
+  const W = 680, H = 330, padL = 58, padR = 24, padT = 22, padB = 42;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const xPos = d => padL + (d / 12.0) * cw;
+  const yPos = r => padT + ((-75.0 - r) / 70.0) * ch;
+
+  let s = "";
+  for (let d = 0; d <= 12; d += 2) {
+    const x = xPos(d);
+    s += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT+ch}" stroke="#e2e8f0"/>`;
+    s += `<text x="${x}" y="${padT+ch+16}" font-size="10.5" text-anchor="middle" fill="#475569">${d} km</text>`;
+  }
+  for (let r = -80; r >= -140; r -= 10) {
+    const y = yPos(r);
+    s += `<line x1="${padL}" y1="${y}" x2="${padL+cw}" y2="${y}" stroke="#e2e8f0"/>`;
+    s += `<text x="${padL-8}" y="${y+3.5}" font-size="10.5" text-anchor="end" fill="#475569">${r}</text>`;
+  }
+  s += `<text x="${padL+cw/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="#334155" font-weight="600">Khoảng cách truyền (km)</text>`;
+  s += `<text x="15" y="${padT+ch/2}" font-size="11" text-anchor="middle" fill="#334155" font-weight="600" transform="rotate(-90 15 ${padT+ch/2})">RSSI nhận ước tính (dBm)</text>`;
+
+  [[7, "#047857"], [9, "#b45309"], [12, "#b91c1c"]].forEach(([sf, col]) => {
+    const thr = loraSens(sf) + margin;
+    const y = yPos(thr);
+    if (y >= padT && y <= padT + ch) {
+      s += `<line x1="${padL}" y1="${y}" x2="${padL+cw}" y2="${y}" stroke="${col}" stroke-dasharray="4,3" stroke-width="1.3"/>`;
+      s += `<text x="${padL+cw-4}" y="${y-3}" font-size="9.5" text-anchor="end" fill="${col}" font-weight="700">Ngưỡng SF${sf} (${thr.toFixed(1)} dBm)</text>`;
+    }
+  });
+
+  const dists = [0.2, 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12];
+  const ptsU = dists.map(d => `${xPos(d)},${Math.min(padT+ch, Math.max(padT, yPos(eirpEff - pathLossDb(d, nuav, lextra))))}`).join(" ");
+  const ptsG = dists.map(d => `${xPos(d)},${Math.min(padT+ch, Math.max(padT, yPos(eirpEff - pathLossDb(d, ngnd, lextra))))}`).join(" ");
+  s += `<polyline points="${ptsU}" fill="none" stroke="#0e7490" stroke-width="2.6"/>`;
+  s += `<polyline points="${ptsG}" fill="none" stroke="#334155" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+  dists.forEach(d => {
+    const ru = eirpEff - pathLossDb(d, nuav, lextra);
+    const rg = eirpEff - pathLossDb(d, ngnd, lextra);
+    if (ru >= -145 && ru <= -75) s += `<circle cx="${xPos(d)}" cy="${yPos(ru)}" r="3.5" fill="#0e7490"/>`;
+    if (rg >= -145 && rg <= -75) s += `<rect x="${xPos(d)-3}" y="${yPos(rg)-3}" width="6" height="6" fill="#334155"/>`;
+  });
+
+  s += `<rect x="${padL+10}" y="${padT+ch-46}" width="265" height="38" rx="5" fill="#fff" fill-opacity="0.93" stroke="#cbd5e1"/>`;
+  s += `<line x1="${padL+18}" y1="${padT+ch-32}" x2="${padL+38}" y2="${padT+ch-32}" stroke="#0e7490" stroke-width="2.6"/>`;
+  s += `<text x="${padL+44}" y="${padT+ch-28}" font-size="10" fill="#0f2942" font-weight="600">Relay UAV 100 m (n=${nuav.toFixed(1)}, L_extra=${lextra} dB)</text>`;
+  s += `<line x1="${padL+18}" y1="${padT+ch-16}" x2="${padL+38}" y2="${padT+ch-16}" stroke="#334155" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+  s += `<text x="${padL+44}" y="${padT+ch-12}" font-size="10" fill="#0f2942" font-weight="600">Gateway mặt đất 5 m (n=${ngnd.toFixed(1)}, L_extra=${lextra} dB)</text>`;
+
+  svg.innerHTML = s;
+}
+
+function renderTab3() {
+  const cs = SIM_DATA.collision_study;
+  document.getElementById("col-table-body").innerHTML = cs.map(r => `<tr>
+    <td><strong>${r.num_nodes}</strong></td>
+    <td>${r.baseline_pdr_pct.toFixed(2)}%</td>
+    <td>${r.baseline_theory_pct.toFixed(2)}%</td>
+    <td><strong style="color:#0e7490;">${r.proposed_pdr_pct.toFixed(2)}%</strong></td>
+    <td><strong style="color:#b91c1c;">${r.proposed_crit_pdr_pct.toFixed(2)}%</strong></td>
+  </tr>`).join("");
+
+  const svgC = document.getElementById("svg-collision");
+  const W=600, H=300, pL=52, pR=20, pT=20, pB=40, cw=W-pL-pR, ch=H-pT-pB;
+  const xC = n => pL + (n / 500.0) * cw;
+  const yC = v => pT + ((105.0 - v) / 105.0) * ch;
+  let s = "";
+  [0,100,200,300,400,500].forEach(n => {
+    s += `<line x1="${xC(n)}" y1="${pT}" x2="${xC(n)}" y2="${pT+ch}" stroke="#e2e8f0"/>`;
+    s += `<text x="${xC(n)}" y="${pT+ch+15}" font-size="10" text-anchor="middle" fill="#475569">${n}</text>`;
+  });
+  [0,20,40,60,80,100].forEach(v => {
+    s += `<line x1="${pL}" y1="${yC(v)}" x2="${pL+cw}" y2="${yC(v)}" stroke="#e2e8f0"/>`;
+    s += `<text x="${pL-7}" y="${yC(v)+3.5}" font-size="10" text-anchor="end" fill="#475569">${v}%</text>`;
+  });
+  s += `<text x="${pL+cw/2}" y="${H-6}" font-size="10.5" text-anchor="middle" fill="#334155" font-weight="600">Số RescuePod đồng thời (N)</text>`;
+
+  const drawSeries = (key, col, dash="") => {
+    const pts = cs.map(r => `${xC(r.num_nodes)},${yC(r[key])}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" ${dash?`stroke-dasharray="${dash}"`:""}/>`;
+    cs.forEach(r => { s += `<circle cx="${xC(r.num_nodes)}" cy="${yC(r[key])}" r="3.6" fill="${col}"/>`; });
+  };
+  drawSeries("baseline_theory_pct", "#94a3b8", "5,4");
+  drawSeries("baseline_pdr_pct", "#334155");
+  drawSeries("proposed_pdr_pct", "#0e7490");
+  drawSeries("proposed_crit_pdr_pct", "#b91c1c");
+
+  s += `<rect x="${pL+12}" y="${pT+ch-72}" width="255" height="64" rx="5" fill="#fff" fill-opacity="0.94" stroke="#cbd5e1"/>`;
+  [
+    ["#b91c1c", "Đề xuất – SOS Cấp 1 (lặp 1 lần khác kênh)", 0],
+    ["#0e7490", "Đề xuất – 3 kênh + ADR SF7–SF9", 1],
+    ["#334155", "Cơ sở – Pure ALOHA (1 kênh SF9)", 2],
+    ["#94a3b8", "Lý thuyết Pure ALOHA: e^(-2G)", 3]
+  ].forEach(([c, lbl, idx]) => {
+    const yy = pT+ch-58 + idx*14;
+    s += `<line x1="${pL+20}" y1="${yy}" x2="${pL+38}" y2="${yy}" stroke="${c}" stroke-width="2.4"/>`;
+    s += `<text x="${pL+44}" y="${yy+3.5}" font-size="9.5" fill="#0f2942" font-weight="600">${lbl}</text>`;
+  });
+  svgC.innerHTML = s;
+
+  const lc = SIM_DATA.net_5g_vs_4g.load_curves;
+  document.getElementById("net-table-body").innerHTML = lc.map(r => `<tr>
+    <td><strong>${r.cell_load_pct}%</strong></td>
+    <td style="color:${r.ul_4g_mbps<8?'#b91c1c':'#1e293b'};font-weight:${r.ul_4g_mbps<8?700:400};">${r.ul_4g_mbps.toFixed(2)}</td>
+    <td><strong style="color:#0e7490;">${r.ul_5g_be_mbps.toFixed(2)}</strong> / ${r.lat_5g_be_ms} ms</td>
+    <td><strong style="color:#047857;">${r.ul_5g_slice_mbps.toFixed(2)}</strong> / ${r.lat_5g_slice_ms} ms</td>
+    <td><span class="tag ${r.ul_4g_mbps<8?'p1':'ack'}">${r.status_4g}</span></td>
+  </tr>`).join("");
+
+  const svg5 = document.getElementById("svg-5g4g");
+  const x5 = l => pL + ((l - 15) / 82.0) * cw;
+  const y5 = m => pT + ((88.0 - m) / 88.0) * ch;
+  let s5 = "";
+  [20,40,60,75,85,92].forEach(l => {
+    s5 += `<line x1="${x5(l)}" y1="${pT}" x2="${x5(l)}" y2="${pT+ch}" stroke="#e2e8f0"/>`;
+    s5 += `<text x="${x5(l)}" y="${pT+ch+15}" font-size="10" text-anchor="middle" fill="#475569">${l}%</text>`;
+  });
+  [0,20,40,60,80].forEach(m => {
+    s5 += `<line x1="${pL}" y1="${y5(m)}" x2="${pL+cw}" y2="${y5(m)}" stroke="#e2e8f0"/>`;
+    s5 += `<text x="${pL-7}" y="${y5(m)+3.5}" font-size="10" text-anchor="end" fill="#475569">${m}</text>`;
+  });
+  s5 += `<text x="${pL+cw/2}" y="${H-6}" font-size="10.5" text-anchor="middle" fill="#334155" font-weight="600">Hệ số tải tế bào mạng (%)</text>`;
+  s5 += `<line x1="${pL}" y1="${y5(8)}" x2="${pL+cw}" y2="${y5(8)}" stroke="#d97706" stroke-dasharray="5,3" stroke-width="1.8"/>`;
+  s5 += `<text x="${pL+cw-4}" y="${y5(8)-4}" font-size="9.5" text-anchor="end" fill="#b45309" font-weight="700">Ngưỡng H.265 1080p ROI (8 Mbps)</text>`;
+
+  const draw5 = (key, col, dash="") => {
+    const pts = lc.map(r => `${x5(r.cell_load_pct)},${y5(r[key])}`).join(" ");
+    s5 += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" ${dash?`stroke-dasharray="${dash}"`:""}/>`;
+    lc.forEach(r => { s5 += `<circle cx="${x5(r.cell_load_pct)}" cy="${y5(r[key])}" r="3.6" fill="${col}"/>`; });
+  };
+  draw5("ul_5g_be_mbps", "#0e7490");
+  draw5("ul_5g_slice_mbps", "#047857", "6,3");
+  draw5("ul_4g_mbps", "#b91c1c");
+
+  s5 += `<rect x="${pL+cw-245}" y="${pT+8}" width="238" height="50" rx="5" fill="#fff" fill-opacity="0.94" stroke="#cbd5e1"/>`;
+  [
+    ["#0e7490", "5G Best-Effort (mô hình 100 MHz TDD)", 0],
+    ["#047857", "5G QoS/Slice cứu hộ (giả định ≥15 Mbps)", 1],
+    ["#b91c1c", "4G LTE chia sẻ (mô hình 20 MHz FDD)", 2]
+  ].forEach(([c, lbl, idx]) => {
+    const yy = pT+20 + idx*14;
+    s5 += `<line x1="${pL+cw-237}" y1="${yy}" x2="${pL+cw-219}" y2="${yy}" stroke="${c}" stroke-width="2.4"/>`;
+    s5 += `<text x="${pL+cw-213}" y="${yy+3.5}" font-size="9.3" fill="#0f2942" font-weight="600">${lbl}</text>`;
+  });
+  svg5.innerHTML = s5;
+
+  document.getElementById("drift-table-body").innerHTML = SIM_DATA.net_5g_vs_4g.drop_drift_analysis.map(d => `<tr>
+    <td><strong>${d.wind_ms.toFixed(1)} m/s</strong></td>
+    <td>${d.fall_time_6m_s.toFixed(2)} s</td>
+    <td><strong style="color:#047857;">±${d.err_local_loop_30ms_m.toFixed(2)} m</strong></td>
+    <td>±${d.err_5g_slice_100ms_m.toFixed(2)} m</td>
+    <td style="color:#b91c1c;font-weight:700;">±${d.err_4g_congested_600ms_m.toFixed(2)} m</td>
+  </tr>`).join("");
+}
+
+let batPresetMode = "std";
+
+function setBatPreset(mode) {
+  batPresetMode = mode;
+  document.getElementById("sl-cap").value = 2000;
+  document.getElementById("sl-sleep").value = 250;
+  if (mode === "std") {
+    document.getElementById("sl-txmin").value = 5;
+    document.getElementById("sl-gpsmin").value = 15;
+  } else if (mode === "sos") {
+    document.getElementById("sl-txmin").value = 1;
+    document.getElementById("sl-gpsmin").value = 5;
+  }
+  updateBatCalc();
+}
+
+function updateBatCalc() {
+  const cap = parseFloat(document.getElementById("sl-cap").value);
+  const usable = cap * 0.75;
+  const sleepUa = parseFloat(document.getElementById("sl-sleep").value);
+  const txMin = parseFloat(document.getElementById("sl-txmin").value);
+  const gpsMin = parseFloat(document.getElementById("sl-gpsmin").value);
+
+  document.getElementById("val-cap").textContent = `${cap} mAh (${usable.toFixed(0)} hữu dụng)`;
+  document.getElementById("val-sleep").textContent = `${sleepUa} µA`;
+  document.getElementById("val-txmin").textContent = `${txMin} phút`;
+  document.getElementById("val-gpsmin").textContent = `${gpsMin} phút`;
+
+  let iAvg = 0;
+  if (batPresetMode === "naive") {
+    iAvg = 85.5;
+    batPresetMode = "custom";
+  } else {
+    const toaS = loraToAms(9, 125000, 25) / 1000.0;
+    const iSleep = sleepUa / 1000.0;
+    const iTx = ((50.0 * 0.20) + (50.0 * toaS) + (8.0 * 2.0)) / (txMin * 60.0);
+    const iGps = (35.0 * 25.0) / (gpsMin * 60.0);
+    const iBeacon = (txMin <= 1) ? (60.0 * 0.06 / 4.0) : (60.0 * 0.02 / 5.0);
+    iAvg = iSleep + iTx + iGps + iBeacon;
+  }
+  const hours = usable / iAvg;
+  const days = hours / 24.0;
+  document.getElementById("bat-iavg").textContent = iAvg.toFixed(3) + " mA";
+  document.getElementById("bat-days").textContent = days.toFixed(2) + " ngày";
+  document.getElementById("bat-hours").textContent = `${hours.toFixed(1)} giờ (Mục tiêu ≥ 7 ngày cô lập lũ)`;
+
+  const bp = SIM_DATA.battery_profiles;
+  const bars = [
+    { lbl: "Không tối ưu (GPS+OLED)", val: bp[0].battery_life_days, col: "#b91c1c" },
+    { lbl: "SOS Cấp 1 (1p/tin, GPS/5p)", val: bp[2].battery_life_days, col: "#d97706" },
+    { lbl: "Ngủ sâu Chuẩn (5p/tin, GPS/15p)", val: bp[1].battery_life_days, col: "#047857" },
+    { lbl: "Cấu hình đang kéo thanh trượt", val: days, col: "#0e7490" }
+  ];
+  const maxD = Math.max(45, days * 1.15);
+  const svgB = document.getElementById("svg-battery");
+  let sb = "";
+  const xStart = 185, barW = 310;
+  const x7 = xStart + (7.0 / maxD) * barW;
+  sb += `<line x1="${x7}" y1="12" x2="${x7}" y2="165" stroke="#0f2942" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+  sb += `<text x="${x7+4}" y="178" font-size="9.5" fill="#0f2942" font-weight="700">Mục tiêu 7 ngày</text>`;
+
+  bars.forEach((b, i) => {
+    const y = 20 + i * 36;
+    const w = Math.max(3, (b.val / maxD) * barW);
+    sb += `<text x="${xStart-8}" y="${y+16}" font-size="10.2" text-anchor="end" fill="#1e293b" font-weight="${i===3?700:500}">${b.lbl}</text>`;
+    sb += `<rect x="${xStart}" y="${y+3}" width="${w}" height="20" rx="4" fill="${b.col}"/>`;
+    sb += `<text x="${xStart+w+6}" y="${y+17}" font-size="10.2" fill="#0f2942" font-weight="700">${b.val.toFixed(2)} ngày</text>`;
+  });
+  svgB.innerHTML = sb;
+}
+
+currentDispatch = computeDispatch("priority");
+renderGIS();
+appendLog("Khởi chạy mô phỏng kỹ thuật SEED=42 (12 cụm nạn nhân giả lập, 2 xuồng cứu hộ).", "ack", "Khởi tạo");
+appendLog("Relay UAV Gateway (100 m) đồng bộ 12 bản tin LoRa 25B qua 5G Backhaul.", "p1", "LoRa→5G");
+updateRadioCalc();
+renderTab3();
+updateBatCalc();
+</script>
+</body>
+</html>
